@@ -1,0 +1,18 @@
+,n,taux_erreur,pred_pos
+covid_status=healthy,80,0.35,0.35
+covid_status=no_resp_illness_exposed,18,0.333,0.333
+covid_status=positive_asymp,5,0.6,0.4
+covid_status=positive_mild,45,0.244,0.756
+covid_status=positive_moderate,12,0.25,0.75
+covid_status=recovered_full,11,0.182,0.182
+covid_status=resp_illness_not_identified,5,0.0,0.0
+any_symptom=0,99,0.343,0.374
+any_symptom=1,77,0.247,0.571
+g=female,63,0.413,0.46
+g=male,113,0.239,0.46
+"age_bin=(0, 30]",77,0.273,0.364
+"age_bin=(30, 45]",47,0.404,0.489
+"age_bin=(45, 60]",37,0.297,0.541
+"age_bin=(60, 120]",15,0.133,0.667
+period=0,73,0.315,0.411
+period=1,103,0.291,0.495
