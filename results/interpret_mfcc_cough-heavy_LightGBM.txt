@@ -1,0 +1,40 @@
+Importance par permutation (baisse d'AUC sur le test), top 10 :
+     feature   mean     sd
+  mfcc6_mean 0.0142 0.0090
+  mfcc4_mean 0.0135 0.0125
+ ddmfcc6_std 0.0132 0.0053
+ mfcc16_mean 0.0076 0.0026
+ddmfcc12_std 0.0072 0.0052
+   mfcc4_std 0.0072 0.0036
+ ddmfcc8_std 0.0070 0.0039
+   mfcc3_std 0.0059 0.0071
+ ddmfcc5_std 0.0058 0.0038
+ dmfcc0_mean 0.0056 0.0059
+
+SHAP : graphe enregistré.
+
+Erreurs sur le test par sous-groupe :
+                                            n  taux_erreur  pred_pos
+covid_status=healthy                       80        0.100     0.100
+covid_status=no_resp_illness_exposed       18        0.222     0.222
+covid_status=positive_asymp                 5        0.400     0.600
+covid_status=positive_mild                 45        0.622     0.378
+covid_status=positive_moderate             12        0.417     0.583
+covid_status=recovered_full                11        0.091     0.091
+covid_status=resp_illness_not_identified    5        0.000     0.000
+any_symptom=0                              99        0.162     0.152
+any_symptom=1                              77        0.416     0.325
+g=female                                   63        0.302     0.222
+g=male                                    113        0.257     0.230
+age_bin=(0, 30]                            77        0.208     0.169
+age_bin=(30, 45]                           47        0.319     0.234
+age_bin=(45, 60]                           37        0.270     0.297
+age_bin=(60, 120]                          15        0.467     0.333
+period=0                                   73        0.192     0.151
+period=1                                  103        0.330     0.282
+
+Contrôle des confusions (CV groupée sur le train) :
+  AUC prédire period: 0.623
+  AUC prédire sexe: 0.812
+  AUC COVID dans la période 2020 seule (n=310, pos=73): 0.581
+  AUC COVID dans la période 2021 seule (n=403, pos=175): 0.668

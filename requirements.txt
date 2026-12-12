@@ -1,0 +1,15 @@
+numpy
+pandas
+pyarrow
+scipy
+librosa
+soundfile
+joblib
+scikit-learn
+umap-learn
+lightgbm
+shap
+matplotlib
+torch
+transformers
+gradio

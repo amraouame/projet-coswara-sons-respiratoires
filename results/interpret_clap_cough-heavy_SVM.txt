@@ -1,0 +1,38 @@
+Importance par permutation (baisse d'AUC sur le test), top 10 :
+feature   mean     sd
+    d49 0.0019 0.0011
+   d220 0.0018 0.0010
+   d452 0.0016 0.0009
+   d323 0.0015 0.0009
+   d246 0.0015 0.0016
+   d389 0.0012 0.0014
+    d50 0.0012 0.0017
+   d511 0.0010 0.0014
+    d56 0.0010 0.0009
+    d84 0.0010 0.0011
+
+Erreurs sur le test par sous-groupe :
+                                            n  taux_erreur  pred_pos
+covid_status=healthy                       80        0.350     0.350
+covid_status=no_resp_illness_exposed       18        0.333     0.333
+covid_status=positive_asymp                 5        0.600     0.400
+covid_status=positive_mild                 45        0.244     0.756
+covid_status=positive_moderate             12        0.250     0.750
+covid_status=recovered_full                11        0.182     0.182
+covid_status=resp_illness_not_identified    5        0.000     0.000
+any_symptom=0                              99        0.343     0.374
+any_symptom=1                              77        0.247     0.571
+g=female                                   63        0.413     0.460
+g=male                                    113        0.239     0.460
+age_bin=(0, 30]                            77        0.273     0.364
+age_bin=(30, 45]                           47        0.404     0.489
+age_bin=(45, 60]                           37        0.297     0.541
+age_bin=(60, 120]                          15        0.133     0.667
+period=0                                   73        0.315     0.411
+period=1                                  103        0.291     0.495
+
+Contrôle des confusions (CV groupée sur le train) :
+  AUC prédire period: 0.594
+  AUC prédire sexe: 0.823
+  AUC COVID dans la période 2020 seule (n=310, pos=73): 0.612
+  AUC COVID dans la période 2021 seule (n=403, pos=175): 0.762
