@@ -20,3 +20,8 @@ for d in $DATES; do
       '*/breathing-deep.wav' '*/breathing-shallow.wav' '*/cough-heavy.wav' '*/cough-shallow.wav' '*/metadata.json'
   rm -f "$d"/"$d".tar.gz.*   # libère la place
 done
+# Poids BEATs (iter3+ AS2M). Officiels : lien OneDrive du dépôt microsoft/unilm (beats/README.md).
+# Copie Hugging Face utilisée ici (même fichier, 361 499 833 octets), chargée en mode poids seuls.
+cd ..
+mkdir -p checkpoints
+[ -f checkpoints/BEATs_iter3_plus_AS2M.pt ] || HF_HUB_DISABLE_XET=1 python -c "from huggingface_hub import hf_hub_download as d; d('lpepino/beats_ckpts','BEATs_iter3_plus_AS2M.pt',local_dir='checkpoints')"
