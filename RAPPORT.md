@@ -1,6 +1,6 @@
 # Projet 10 : sons respiratoires, embeddings audio et clustering de pathologies
 
-*Première version, 12 décembre 2026. Chiffres obtenus sur un sous-ensemble de Coswara (voir § 3.1).*
+*Version 2, 14 décembre 2026 (ajout de BEATs). Chiffres obtenus sur un sous-ensemble de Coswara (voir § 3.1).*
 
 ## 1. Contexte et problématique
 
@@ -29,6 +29,12 @@ quantifiées masquées. On prend la sortie de la couche 6 (les couches interméd
 **CLAP** (HTSAT, LAION). Encodeur audio de type Swin Transformer sur spectrogramme, entraîné par
 apprentissage contrastif audio-texte sur des sons généraux (pas seulement de la parole). Embedding
 audio projeté de 512 dimensions.
+
+**BEATs** (iter3+, AS2M, Microsoft). Transformer sur spectrogramme découpé en patchs, pré-entraîné
+de façon auto-supervisée sur AudioSet (2 M clips de sons variés) en prédisant des étiquettes
+acoustiques discrètes produites par un tokenizer appris itérativement. On prend la dernière couche,
+moyennée dans le temps (768 dimensions). Poids chargés en mode « poids seuls » depuis une copie
+Hugging Face du fichier officiel (le lien officiel est sur OneDrive).
 
 **Réduction de dimension.** ACP (linéaire, 95 % de variance) et UMAP (graphe des k plus proches voisins,
 préserve la structure locale).
@@ -92,17 +98,17 @@ Ces clusters n'ont pas plus de lien avec le sexe ou la période d'enregistrement
 NMI ≤ 0,03 dans tous les cas. K-means et le GMM choisissent presque toujours 2 ou 3 clusters, avec une
 silhouette faible (< 0,27). L'espace n'a donc pas de structure discrète nette.
 
-Figures UMAP : `results/figures/umap_{mfcc,wav2vec2,clap}.png`. Tableau complet : `results/summary.md`.
+Figures UMAP : `results/figures/umap_{mfcc,wav2vec2,clap,beats}.png`. Tableau complet : `results/summary.md`.
 
 ### 4.2 Supervisé : AUC en CV groupée (train), meilleur classifieur par case
 
-| modalité | MFCC | wav2vec 2.0 | CLAP |
-|---|---|---|---|
-| respiration profonde | 0,688 | **0,724** | 0,702 |
-| respiration superficielle | 0,613 | 0,637 | 0,637 |
-| toux forte | 0,683 | 0,664 | **0,746** |
-| toux légère | 0,682 | 0,662 | 0,717 |
-| fusion 4 modalités | 0,653 | 0,684 | 0,741 |
+| modalité | MFCC | wav2vec 2.0 | CLAP | BEATs |
+|---|---|---|---|---|
+| respiration profonde | 0,688 | 0,724 | 0,702 | **0,741** |
+| respiration superficielle | 0,613 | 0,637 | 0,637 | **0,691** |
+| toux forte | 0,683 | 0,664 | 0,746 | **0,764** |
+| toux légère | 0,682 | 0,662 | 0,717 | **0,735** |
+| fusion 4 modalités | 0,653 | 0,684 | **0,741** | 0,739 |
 
 Écart-type entre plis : environ 0,03 à 0,06.
 
@@ -112,12 +118,17 @@ Figures UMAP : `results/figures/umap_{mfcc,wav2vec2,clap}.png`. Tableau complet 
 |---|---|---|---|---|---|
 | MFCC (référence) | resp. profonde, LightGBM | 0,688 | 0,753 [0,66 ; 0,84] | 0,35 | 0,94 |
 | wav2vec 2.0 | resp. profonde, ACP + SVM | 0,724 | 0,767 [0,68 ; 0,85] | 0,65 | 0,77 |
-| CLAP | toux forte, SVM | **0,746** | 0,764 [0,69 ; 0,84] | 0,73 | 0,68 |
+| CLAP | toux forte, SVM | 0,746 | 0,764 [0,69 ; 0,84] | 0,73 | 0,68 |
+| BEATs | toux forte, ACP + SVM | **0,764** | **0,799** [0,72 ; 0,87] | 0,74 | 0,76 |
 
-- En CV, CLAP dépasse la référence MFCC dans les 5 configurations.
+- En CV, BEATs est le meilleur encodeur dans 4 configurations sur 5 ; pour la fusion, il est à égalité
+  avec CLAP (0,739 contre 0,741). Les deux encodeurs de sons généraux (BEATs, CLAP) dépassent la
+  référence MFCC dans les 5 configurations.
+- BEATs a aussi le meilleur résultat sur le test (0,80) et le meilleur équilibre entre sensibilité
+  et spécificité, mais son intervalle de confiance recoupe encore ceux des autres encodeurs.
 - wav2vec 2.0, pré-entraîné sur de la parole, ne gagne que sur la respiration profonde.
-- Sur le test (154 à 176 participants), les intervalles de confiance se chevauchent largement : le
-  test seul ne permet pas de départager les encodeurs.
+- Sur le test (154 à 176 participants), les intervalles de confiance se chevauchent : le test seul
+  ne permet pas de départager les encodeurs de façon significative.
 - Les AUC test sont un peu plus élevées que les AUC CV. C'est compatible avec la variance d'un petit test.
 - L'ACP avant le SVM change très peu l'AUC (±0,01), avec 3 à 10 fois moins de dimensions.
 
@@ -129,11 +140,13 @@ Figures UMAP : `results/figures/umap_{mfcc,wav2vec2,clap}.png`. Tableau complet 
 | MFCC, SVM | 0,713 | 0,672 | +0,041 |
 | wav2vec 2.0, SVM | 0,710 | 0,674 | +0,035 |
 | CLAP, SVM | 0,728 | 0,708 | +0,020 |
+| BEATs, SVM | 0,795 | 0,743 | +0,052 |
 
 Ici, chaque participant compte 4 enregistrements. Si on ne groupe pas la CV par participant, la même
 personne se trouve à la fois en train et en validation, et l'AUC est surestimée de 2 à 6 points. Le kNN,
-qui mémorise des voisins, est le plus touché. Les embeddings MFCC, plus liés au locuteur, le sont plus
-que CLAP.
+qui mémorise des voisins, est le plus touché. BEATs est aussi très touché (+0,05) : c'est
+l'encodeur qui code le mieux l'identité de la personne (AUC 0,85 pour prédire le sexe, voir § 4.4).
+CLAP l'est le moins.
 
 ### 4.4 Interprétabilité et analyse des erreurs (`05_interpret.py`)
 - **Permutation et SHAP (MFCC, toux forte, LightGBM).** Les variables les plus utiles sont les moyennes
@@ -146,21 +159,25 @@ que CLAP.
   rate surtout les `positive_mild` (62 % d'erreurs). Le modèle CLAP fait plus d'erreurs chez les
   femmes que chez les hommes (41 % contre 24 %).
 - **Facteurs de confusion.**
-  - Avec les mêmes embeddings, le sexe se prédit très bien (AUC 0,81 à 0,82). La période
-    d'enregistrement (2020 ou 2021) se prédit un peu (AUC 0,59 à 0,62).
-  - Restreinte à une seule période, l'AUC COVID baisse en 2020 (0,58 à 0,61, avec seulement 73
-    positifs) mais reste correcte en 2021 (0,67 à 0,76).
+  - Avec les mêmes embeddings, le sexe se prédit très bien (AUC 0,81 avec MFCC, 0,82 avec CLAP,
+    0,85 avec BEATs). La période d'enregistrement (2020 ou 2021) se prédit un peu (AUC 0,59 à 0,63).
+  - Restreinte à une seule période, l'AUC COVID baisse en 2020 (0,58 à 0,66, avec seulement 73
+    positifs) mais reste correcte en 2021 (0,67 à 0,76). Avec BEATs : 0,66 en 2020, 0,74 en 2021.
+  - Erreurs de BEATs sur le test : 27 % chez les `positive_mild`, 17 % chez les modérés, 22 % chez
+    les sains ; 30 % chez les femmes contre 21 % chez les hommes.
   - Le signal ne vient donc pas seulement de la date, mais une part de confusion liée au moment de
     collecte (appareil, variant, protocole) reste possible.
 
 ### 4.5 Démonstration et déploiement
 `app/app.py` est une interface Gradio. On dépose un enregistrement ; le prétraitement, l'embedding et
 le modèle sont exactement ceux de l'entraînement. L'interface affiche le score, le seuil et le signal
-segmenté. Le modèle par défaut est CLAP + SVM sur la toux forte. Un `Dockerfile` est fourni, ainsi que
+segmenté. Le modèle par défaut est CLAP + SVM sur la toux forte : il est plus léger à déployer
+que BEATs, qui demande un fichier de poids de 360 Mo et torchaudio. Le modèle BEATs se charge avec
+`--bundle work/models/beats_cough-heavy_PCA+SVM.joblib`. Un `Dockerfile` est fourni, ainsi que
 les instructions pour un Space Hugging Face.
 
 ## 5. Discussion et limites
-- **Pouvoir prédictif modeste.** Les AUC sont de l'ordre de 0,70 à 0,75 en validation honnête, ce qui
+- **Pouvoir prédictif modeste.** Les AUC sont de l'ordre de 0,70 à 0,76 en validation honnête, ce qui
   rejoint les résultats publiés sur Coswara. C'est insuffisant pour un usage clinique.
 - **Pas de structure non supervisée liée à la pathologie.** Ce que les encodeurs gelés capturent en
   priorité (locuteur, sexe, conditions d'enregistrement) domine. L'information liée au COVID n'apparaît
@@ -169,11 +186,10 @@ les instructions pour un Space Hugging Face.
   proportion de positifs, ce qui crée un lien entre date et statut. On l'a mesuré au § 4.4. Il faudrait
   refaire l'étude sur le corpus complet.
 - **Étiquettes auto-déclarées**, avec des symptômes binaires et un test COVID de type variable.
-- **Choix non optimisés** : hyperparamètres fixes, couche 6 de wav2vec 2.0, CLAP limité aux 10
-  premières secondes. BEATs n'a pas été testé, car il n'est pas dans `transformers` (il faut le dépôt
-  microsoft/unilm).
+- **Choix non optimisés** : hyperparamètres fixes, couche 6 de wav2vec 2.0, dernière couche de
+  BEATs, CLAP limité aux 10 premières secondes.
 - **Pistes** :
-  - comparer les couches de wav2vec 2.0 et ajouter BEATs ;
+  - comparer les couches de wav2vec 2.0 et de BEATs ;
   - agréger plusieurs modalités au niveau du score plutôt que par concaténation ;
   - stratifier ou apparier les données par période et par sexe ;
   - évaluer sur le jeu complet avec un test temporel.
@@ -187,4 +203,4 @@ les instructions pour un Space Hugging Face.
 
 ## Reproduction
 Voir `README.md` : `bash run_all.sh data work`. Sur CPU 4 cœurs, l'exécution complète prend environ
-1 h 30, dont l'essentiel pour l'extraction wav2vec 2.0 et CLAP.
+2 h, dont l'essentiel pour l'extraction des embeddings wav2vec 2.0, CLAP et BEATs.

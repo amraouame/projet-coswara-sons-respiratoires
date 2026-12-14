@@ -21,13 +21,16 @@ bash run_all.sh data work        # télécharge (~3,5 Go), prétraite, extrait, 
 | `00_fetch_subset.sh` | téléchargement du sous-ensemble, extraction des seuls fichiers respiratoires |
 | `00b_split.py` | split train/test **par participant** (80/20, stratifié), fait avant tout ajustement |
 | `01_preprocess.py` | 16 kHz mono, passe-haut 50 Hz, normalisation, segmentation des épisodes, filtre qualité |
-| `02_embeddings.py` | MFCC (référence), wav2vec 2.0 base (couche 6), CLAP (HTSAT) ; encodeurs gelés, vecteurs sauvegardés |
+| `02_embeddings.py` | MFCC (référence), wav2vec 2.0 base (couche 6), CLAP (HTSAT), BEATs iter3+ ; encodeurs gelés, vecteurs sauvegardés |
 | `03_unsupervised.py` | UMAP + HDBSCAN, K-means, GMM ; silhouette, ARI/NMI (train) |
 | `04_supervised.py` | SVM, PCA+SVM, LightGBM, kNN ; CV groupée par participant + test final |
 | `05_interpret.py` | permutation, SHAP, erreurs par sous-groupe, contrôle des confusions |
 | `06_summary.py` | tableaux Markdown pour le rapport |
+| `07_bootstrap_test.py` | intervalles de confiance bootstrap de l'AUC test |
 
 Les poids des encodeurs viennent de Hugging Face (`facebook/wav2vec2-base`, `laion/clap-htsat-unfused`).
+BEATs : code de [microsoft/unilm](https://github.com/microsoft/unilm/tree/master/beats) (licence MIT) copié dans `third_party/beats/` ;
+poids `BEATs_iter3_plus_AS2M.pt` téléchargés par `00_fetch_subset.sh` (copie HF `lpepino/beats_ckpts` du fichier officiel).
 Si le téléchargement échoue derrière un proxy, `export HF_HUB_DISABLE_XET=1`.
 
 ## Démo (déploiement)

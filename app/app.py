@@ -14,9 +14,11 @@ embm = importlib.import_module("02_embeddings")
 ap = argparse.ArgumentParser()
 ap.add_argument("--bundle", required=True, help="modèle .joblib produit par 04_supervised.py")
 ap.add_argument("--port", type=int, default=7860)
+ap.add_argument("--beats_ckpt", default="checkpoints/BEATs_iter3_plus_AS2M.pt")
 a = ap.parse_args()
 B = joblib.load(a.bundle)
-EMB = {"mfcc": lambda: embm.mfcc_embed, "wav2vec2": lambda: embm.make_wav2vec2(6), "clap": embm.make_clap}[B["embedding"]]()
+EMB = {"mfcc": lambda: embm.mfcc_embed, "wav2vec2": lambda: embm.make_wav2vec2(6), "clap": embm.make_clap,
+       "beats": lambda: embm.make_beats(a.beats_ckpt)}[B["embedding"]]()
 MOD = B["config"]
 
 

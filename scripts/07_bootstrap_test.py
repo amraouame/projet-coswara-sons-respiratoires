@@ -5,7 +5,7 @@ import argparse; from pathlib import Path; sys.path.insert(0, str(Path(__file__)
 from common import load_metadata
 meta=load_metadata(A.coswara); split=pd.read_csv('split.csv').set_index('id').split
 rng=np.random.default_rng(0)
-for tag,mod in [('clap_cough-heavy_SVM','cough-heavy'),('wav2vec2_breathing-deep_PCA+SVM','breathing-deep'),('mfcc_breathing-deep_LightGBM','breathing-deep')]:
+for tag,mod in [('clap_cough-heavy_SVM','cough-heavy'),('wav2vec2_breathing-deep_PCA+SVM','breathing-deep'),('mfcc_breathing-deep_LightGBM','breathing-deep'),('beats_cough-heavy_PCA+SVM','cough-heavy')]:
     emb=pd.read_parquet(f"emb_{tag.split('_')[0]}.parquet").xs(mod,level='modality')
     emb=emb[emb.index.isin(split.index)]; te=emb[split.loc[emb.index].values=='test']
     b=joblib.load(f'models/{tag}.joblib'); m=b['model']; X=te.values.astype(np.float32); y=meta.loc[te.index,'covid'].values

@@ -2,6 +2,30 @@
 
 | embedding   | config                           | classifier   | CV_AUC        |   test_AUC |   test_sensitivity |   test_specificity |
 |:------------|:---------------------------------|:-------------|:--------------|-----------:|-------------------:|-------------------:|
+| beats       | breathing-deep                   | SVM          | 0.741 ± 0.048 |      0.792 |              0.698 |              0.739 |
+| beats       | breathing-deep                   | PCA+SVM      | 0.741 ± 0.048 |      0.79  |              0.628 |              0.775 |
+| beats       | breathing-deep                   | LightGBM     | 0.718 ± 0.051 |      0.792 |              0.302 |              0.919 |
+| beats       | breathing-deep                   | kNN          | 0.73 ± 0.045  |      0.768 |              0.558 |              0.775 |
+| beats       | breathing-shallow                | SVM          | 0.69 ± 0.037  |      0.824 |              0.512 |              0.925 |
+| beats       | breathing-shallow                | PCA+SVM      | 0.691 ± 0.035 |      0.822 |              0.659 |              0.813 |
+| beats       | breathing-shallow                | LightGBM     | 0.668 ± 0.049 |      0.795 |              0.366 |              0.972 |
+| beats       | breathing-shallow                | kNN          | 0.68 ± 0.049  |      0.813 |              0.756 |              0.701 |
+| beats       | cough-heavy                      | SVM          | 0.762 ± 0.034 |      0.805 |              0.758 |              0.781 |
+| beats       | cough-heavy                      | PCA+SVM      | 0.764 ± 0.034 |      0.799 |              0.742 |              0.763 |
+| beats       | cough-heavy                      | LightGBM     | 0.739 ± 0.035 |      0.796 |              0.452 |              0.895 |
+| beats       | cough-heavy                      | kNN          | 0.703 ± 0.037 |      0.76  |              0.661 |              0.754 |
+| beats       | cough-shallow                    | SVM          | 0.735 ± 0.051 |      0.812 |              0.7   |              0.796 |
+| beats       | cough-shallow                    | PCA+SVM      | 0.731 ± 0.053 |      0.815 |              0.733 |              0.752 |
+| beats       | cough-shallow                    | LightGBM     | 0.729 ± 0.049 |      0.792 |              0.5   |              0.912 |
+| beats       | cough-shallow                    | kNN          | 0.684 ± 0.056 |      0.784 |              0.533 |              0.841 |
+| beats       | fusion (4 modalités concaténées) | SVM          | 0.736 ± 0.046 |      0.834 |              0.688 |              0.827 |
+| beats       | fusion (4 modalités concaténées) | PCA+SVM      | 0.739 ± 0.044 |      0.833 |              0.656 |              0.827 |
+| beats       | fusion (4 modalités concaténées) | LightGBM     | 0.716 ± 0.041 |      0.785 |              0.188 |              0.918 |
+| beats       | fusion (4 modalités concaténées) | kNN          | 0.728 ± 0.054 |      0.787 |              0.781 |              0.643 |
+| beats       | pooled (4 enreg./participant)    | SVM          | 0.743 ± 0.022 |    nan     |            nan     |            nan     |
+| beats       | pooled (4 enreg./participant)    | PCA+SVM      | 0.739 ± 0.022 |    nan     |            nan     |            nan     |
+| beats       | pooled (4 enreg./participant)    | LightGBM     | 0.733 ± 0.023 |    nan     |            nan     |            nan     |
+| beats       | pooled (4 enreg./participant)    | kNN          | 0.708 ± 0.027 |    nan     |            nan     |            nan     |
 | clap        | breathing-deep                   | SVM          | 0.702 ± 0.051 |      0.753 |              0.744 |              0.712 |
 | clap        | breathing-deep                   | PCA+SVM      | 0.698 ± 0.051 |      0.753 |              0.837 |              0.595 |
 | clap        | breathing-deep                   | LightGBM     | 0.698 ± 0.048 |      0.717 |              0.349 |              0.883 |
@@ -79,6 +103,7 @@
 
 | embedding   | config         | classifier   |   cv_AUC |   test_AUC |   test_sensitivity |   test_specificity |
 |:------------|:---------------|:-------------|---------:|-----------:|-------------------:|-------------------:|
+| beats       | cough-heavy    | PCA+SVM      |    0.764 |      0.799 |              0.742 |              0.763 |
 | clap        | cough-heavy    | SVM          |    0.746 |      0.764 |              0.726 |              0.684 |
 | wav2vec2    | breathing-deep | PCA+SVM      |    0.724 |      0.767 |              0.651 |              0.766 |
 | mfcc        | breathing-deep | LightGBM     |    0.688 |      0.753 |              0.349 |              0.937 |
@@ -87,6 +112,10 @@
 
 |                          |   CV non groupée |   CV groupée |   écart (fuite) |
 |:-------------------------|-----------------:|-------------:|----------------:|
+| ('beats', 'LightGBM')    |            0.777 |        0.733 |           0.045 |
+| ('beats', 'PCA+SVM')     |            0.791 |        0.739 |           0.052 |
+| ('beats', 'SVM')         |            0.795 |        0.743 |           0.052 |
+| ('beats', 'kNN')         |            0.762 |        0.708 |           0.054 |
 | ('clap', 'LightGBM')     |            0.717 |        0.695 |           0.022 |
 | ('clap', 'PCA+SVM')      |            0.72  |        0.702 |           0.018 |
 | ('clap', 'SVM')          |            0.728 |        0.708 |           0.02  |
@@ -104,6 +133,18 @@
 
 | model    | modality          | method       |   k |   noise_frac |   silhouette |   ARI_covid |   NMI_covid |   NMI_status3 |   NMI_any_symptom |   NMI_g |   NMI_period |
 |:---------|:------------------|:-------------|----:|-------------:|-------------:|------------:|------------:|--------------:|------------------:|--------:|-------------:|
+| beats    | breathing-deep    | kmeans       |   2 |        0     |        0.092 |       0.077 |       0.039 |         0.036 |             0.034 |   0.003 |        0.017 |
+| beats    | breathing-deep    | gmm          |   2 |        0     |        0.059 |       0.039 |       0.017 |         0.013 |             0.006 |   0.011 |        0.004 |
+| beats    | breathing-deep    | umap+hdbscan |  14 |        0.329 |        0.508 |       0.001 |       0.061 |         0.063 |             0.025 |   0.017 |        0.02  |
+| beats    | breathing-shallow | kmeans       |   2 |        0     |        0.091 |       0.031 |       0.014 |         0.011 |             0.007 |   0.006 |        0.018 |
+| beats    | breathing-shallow | gmm          |   2 |        0     |        0.08  |       0.034 |       0.011 |         0.008 |             0.004 |   0.015 |        0.004 |
+| beats    | breathing-shallow | umap+hdbscan |  13 |        0.387 |        0.508 |       0.036 |       0.046 |         0.05  |             0.025 |   0.009 |        0.014 |
+| beats    | cough-heavy       | kmeans       |   2 |        0     |        0.106 |       0.008 |       0.004 |         0.004 |             0.008 |   0     |        0.001 |
+| beats    | cough-heavy       | gmm          |   2 |        0     |        0.079 |       0.009 |       0.004 |         0.004 |             0.003 |   0.002 |        0.003 |
+| beats    | cough-heavy       | umap+hdbscan |  10 |        0.436 |        0.428 |       0.001 |       0.024 |         0.03  |             0.033 |   0.014 |        0.026 |
+| beats    | cough-shallow     | kmeans       |   2 |        0     |        0.077 |       0.002 |       0.003 |         0.007 |             0.011 |   0     |        0.001 |
+| beats    | cough-shallow     | gmm          |   2 |        0     |        0.065 |       0.005 |       0.001 |         0.001 |             0     |   0.005 |        0     |
+| beats    | cough-shallow     | umap+hdbscan |   9 |        0.365 |        0.412 |       0.012 |       0.025 |         0.028 |             0.023 |   0.023 |        0.026 |
 | clap     | breathing-deep    | kmeans       |   2 |        0     |        0.12  |       0.117 |       0.069 |         0.055 |             0.024 |   0.014 |        0.013 |
 | clap     | breathing-deep    | gmm          |   2 |        0     |        0.092 |       0.044 |       0.023 |         0.019 |             0.009 |   0.009 |        0.008 |
 | clap     | breathing-deep    | umap+hdbscan |   6 |        0.174 |        0.316 |       0.032 |       0.025 |         0.023 |             0.012 |   0.009 |        0.013 |
