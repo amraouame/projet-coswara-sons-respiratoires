@@ -2,7 +2,7 @@
   --model mfcc     : référence. 20 MFCC + Δ + ΔΔ, moyenne et écart-type -> 120 dim.
   --model wav2vec2 : facebook/wav2vec2-base (gelé), moyenne temporelle d'une couche cachée -> 768 dim.
   --model clap     : laion/clap-htsat-unfused, embedding audio (déjà agrégé par le modèle) -> 512 dim.
-  (BEATs : pas disponible dans transformers ; voir README pour l'utiliser via le dépôt microsoft/unilm.)
+  --model beats    : BEATs iter3+ AS2M (gelé), moyenne temporelle de la dernière couche -> 768 dim.
 Les modèles pré-entraînés sont téléchargés depuis huggingface.co au premier lancement.
 Sortie : <work>/emb_<model>.parquet (index = id, modality ; colonnes = dimensions)
 Usage : python 02_embeddings.py --work work --model mfcc
@@ -51,15 +51,35 @@ def make_clap():
     return f
 
 
+def make_beats(ckpt):
+    """BEATs iter3+ AS2M (Microsoft, code de microsoft/unilm copié dans third_party/beats).
+    Poids : BEATs_iter3_plus_AS2M.pt (officiels sur OneDrive ; copie HF lpepino/beats_ckpts).
+    Chargés en mode poids seuls (weights_only=True) : aucun code du fichier n'est exécuté."""
+    import sys, torch
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "third_party" / "beats"))
+    from BEATs import BEATs, BEATsConfig
+    c = torch.load(ckpt, map_location="cpu", weights_only=True)
+    model = BEATs(BEATsConfig(c["cfg"]))
+    model.load_state_dict(c["model"]); model.eval()
+
+    @torch.no_grad()
+    def f(y):
+        x = torch.from_numpy(y[: 30 * SR]).float()[None]
+        h = model.extract_features(x, padding_mask=torch.zeros_like(x, dtype=torch.bool))[0][0]  # (T, 768)
+        return h.mean(0).numpy()
+    return f
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--work", required=True)
-    ap.add_argument("--model", choices=["mfcc", "wav2vec2", "clap"], default="mfcc")
+    ap.add_argument("--model", choices=["mfcc", "wav2vec2", "clap", "beats"], default="mfcc")
     ap.add_argument("--layer", type=int, default=6,
                     help="couche de wav2vec2 (les couches intermédiaires sont souvent plus 'acoustiques')")
+    ap.add_argument("--beats_ckpt", default="checkpoints/BEATs_iter3_plus_AS2M.pt")
     a = ap.parse_args()
     work = Path(a.work)
-    fn = {"mfcc": lambda: mfcc_embed, "wav2vec2": lambda: make_wav2vec2(a.layer), "clap": make_clap}[a.model]()
+    fn = {"mfcc": lambda: mfcc_embed, "wav2vec2": lambda: make_wav2vec2(a.layer), "clap": make_clap, "beats": lambda: make_beats(a.beats_ckpt)}[a.model]()
     rows, idx = [], []
     files = sorted(glob.glob(str(work / "clean" / "*.npy")))
     for i, f in enumerate(files):
