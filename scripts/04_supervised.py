@@ -1,5 +1,7 @@
 """Étape 4 : évaluation supervisée (COVID+ vs COVID−) sur embeddings gelés.
-Classifieurs : SVM RBF, SVM RBF après ACP (95 % de variance), LightGBM, kNN.
+Classifieurs :
+ - baselines simples : Dummy (classe a priori, AUC attendue 0,5) et régression logistique L2 ;
+ - modèles plus avancés : SVM RBF, SVM RBF après ACP (95 % de variance), LightGBM, kNN.
  - Validation : StratifiedGroupKFold (groupes = participant), 5 plis x 3 répétitions, sur le TRAIN.
    Seuil de décision choisi dans chaque pli d'entraînement (indice de Youden sur des prédictions
    hors-pli internes, elles aussi groupées), puis appliqué au pli de validation.
@@ -21,6 +23,8 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.decomposition import PCA
 from sklearn.svm import SVC
 from sklearn.neighbors import KNeighborsClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.dummy import DummyClassifier
 from sklearn.model_selection import StratifiedGroupKFold, StratifiedKFold, cross_val_predict
 from sklearn.metrics import roc_auc_score, roc_curve
 from lightgbm import LGBMClassifier
@@ -31,6 +35,8 @@ warnings.filterwarnings("ignore")
 
 def models():
     return {
+        "Dummy": DummyClassifier(strategy="prior"),
+        "LogReg": make_pipeline(StandardScaler(), LogisticRegression(C=0.1, class_weight="balanced", max_iter=5000)),
         "SVM": make_pipeline(StandardScaler(), SVC(C=1, kernel="rbf", class_weight="balanced", probability=False)),
         "PCA+SVM": make_pipeline(StandardScaler(), PCA(n_components=0.95, random_state=0),
                                  SVC(C=1, kernel="rbf", class_weight="balanced")),
@@ -49,7 +55,7 @@ def fit_with_threshold(mdl, X, y, g, seed=0, grouped=True):
     """Ajuste le modèle et choisit le seuil (Youden) sur des prédictions hors-pli internes."""
     inner = StratifiedGroupKFold(3, shuffle=True, random_state=seed) if grouped else StratifiedKFold(3, shuffle=True, random_state=seed)
     m = models()[mdl]
-    meth = "predict_proba" if mdl == "LightGBM" or mdl == "kNN" else "decision_function"
+    meth = "decision_function" if hasattr(m, "decision_function") else "predict_proba"
     s = cross_val_predict(m, X, y, groups=g, cv=inner, method=meth)
     s = s[:, 1] if s.ndim == 2 else s
     fpr, tpr, thr = roc_curve(y, s)
