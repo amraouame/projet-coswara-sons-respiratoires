@@ -1,4 +1,6 @@
-data/
+data/raw/
+data/coswara/
+data/checkpoints/
 work/
 __pycache__/
 *.pyc
