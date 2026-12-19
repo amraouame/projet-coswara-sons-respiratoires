@@ -16,8 +16,10 @@ la validation par participant gonfle l'AUC de 2 à 6 points.
 
 | livrable | emplacement |
 |---|---|
+| rapport LaTeX (sources et PDF) | `rapport/latex/`, `rapport/Rapport_Projet10_Groupe1_LaTeX.pdf` |
 | rapport (Word et PDF) | `rapport/Rapport_Projet10_Groupe1.docx`, `rapport/Rapport_Projet10_Groupe1.pdf` |
 | rapport (Markdown, lisible sur GitHub) | `RAPPORT.md` |
+| présentation orale (30 diapositives, notes de l'orateur) | `presentation/Presentation_Projet10_Groupe1.pdf`, `.pptx` |
 | code source | `scripts/`, `app/`, `third_party/beats/` |
 | reproduction | `run_all.sh`, `requirements.txt` (versions testées), `Dockerfile` |
 | données utilisées | `donnees/` (voir ci-dessous) |

@@ -1,0 +1,1233 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{french}
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{1F3864}
+\usepackage{sectsty}
+\allsectionsfont{\color{navy}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Projet 10 · Sons respiratoires Coswara}
+\fancyhead[R]{\small Groupe 1}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{float}
+\floatplacement{figure}{H}
+\usepackage{microtype}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.15}
+\usepackage{newunicodechar}
+\newunicodechar{Δ}{\ensuremath{\Delta}}
+\newunicodechar{γ}{\ensuremath{\gamma}}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{×}{\ensuremath{\times}}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdflang={fr-FR},
+  colorlinks=true,
+  linkcolor={navy},
+  filecolor={Maroon},
+  citecolor={navy},
+  urlcolor={navy},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{1cm}
+{\large École Mohammadia d'Ingénieurs, Rabat\par}
+\vspace{0.3cm}
+{\normalsize Module Machine Learning\par}
+\vspace{2.5cm}
+{\color{navy}\rule{\linewidth}{1pt}\par}
+\vspace{0.6cm}
+{\LARGE\bfseries Sons respiratoires et COVID-19 :\\[0.2cm] embeddings audio gelés, clustering et classification\\[0.2cm] sur le corpus Coswara\par}
+\vspace{0.6cm}
+{\color{navy}\rule{\linewidth}{1pt}\par}
+\vspace{0.8cm}
+{\Large Projet 10 · Rapport de projet\par}
+\vspace{2.5cm}
+{\large\bfseries Groupe 1\par}
+\vspace{0.3cm}
+{\large Amr Aouame\\ Khalil Lahouiti\\ Réda Issami\par}
+\vfill
+{\large Encadrant : Pr. Lamrani Alaoui\par}
+\vspace{0.5cm}
+{\large Décembre 2026\par}
+\end{titlepage}
+\tableofcontents
+\clearpage
+
+\hypertarget{ruxe9sumuxe9}{%
+\section*{Résumé}\label{ruxe9sumuxe9}}
+\addcontentsline{toc}{section}{Résumé}
+
+Ce travail examine si des représentations audio pré-entraînées,
+utilisées sans réentraînement, contiennent une information exploitable
+sur l'infection au COVID-19 à partir d'enregistrements de toux et de
+respiration. Nous utilisons un sous-ensemble ouvert du corpus Coswara
+(954 participants, 35 \% de positifs, quatre enregistrements
+respiratoires par personne). Quatre représentations sont comparées : des
+coefficients MFCC servant de référence, wav2vec 2.0, CLAP et BEATs.
+Elles sont étudiées de deux façons. Sans étiquettes, par réduction de
+dimension (ACP, UMAP) et clustering (K-means, mélange gaussien,
+HDBSCAN). Avec étiquettes, par des classifieurs allant d'une baseline
+triviale et d'une régression logistique jusqu'à un SVM, LightGBM et un
+kNN, évalués par validation croisée groupée par participant puis sur un
+jeu de test tenu à l'écart.
+
+Aucune structure non supervisée ne s'aligne sur le statut COVID (ARI au
+plus 0,12). En supervisé, BEATs obtient la meilleure AUC en validation
+croisée (0,764 sur la toux forte, contre 0,688 pour la meilleure
+configuration MFCC), et 0,799 sur le test, avec un intervalle de
+confiance qui recoupe ceux des autres encodeurs. Ne pas grouper la
+validation par participant gonfle l'AUC de 2 à 6 points. Les mêmes
+vecteurs prédisent le sexe avec une AUC de 0,85, ce qui montre que
+l'identité du locuteur domine ce qu'ils encodent. Le pouvoir prédictif
+reste modeste et ne justifie aucun usage clinique.
+
+Mots-clés : sons respiratoires, COVID-19, embeddings audio,
+apprentissage auto-supervisé, validation croisée groupée, fuite de
+données, interprétabilité.
+
+\hypertarget{introduction}{%
+\section{Introduction}\label{introduction}}
+
+\hypertarget{contexte}{%
+\subsection{Contexte}\label{contexte}}
+
+Pendant la pandémie de COVID-19, plusieurs équipes ont proposé de
+dépister l'infection à partir de sons enregistrés au téléphone : toux,
+respiration, voix. L'idée est séduisante, car un tel test serait
+gratuit, immédiat et sans contact. Des corpus ouverts ont été constitués
+pour l'étudier. Coswara, collecté par l'Indian Institute of Science de
+Bangalore, en fait partie : plus de 2 700 participants y ont déposé neuf
+enregistrements chacun, accompagnés de leur statut COVID déclaré et de
+leurs symptômes \cite{r1}.
+
+Les résultats publiés sur ces corpus varient beaucoup. Une partie de cet
+écart vient de l'évaluation. Quand les enregistrements d'une même
+personne se retrouvent à la fois en apprentissage et en test, le modèle
+peut reconnaître la voix plutôt que la maladie \cite{r10}. Une étude à
+grande échelle sur des données britanniques a montré qu'une fois ces
+biais corrigés, les classifieurs audio ne font pas mieux qu'un simple
+questionnaire de symptômes \cite{r11}.
+
+Par ailleurs, les encodeurs audio pré-entraînés de façon auto-supervisée
+(wav2vec 2.0, BEATs) ou contrastive (CLAP) fournissent aujourd'hui des
+représentations génériques qu'on peut extraire une fois et réutiliser.
+Ils n'ont jamais vu de données médicales. On peut donc se demander si
+l'information pathologique y apparaît d'elle-même.
+
+\hypertarget{probluxe9matique}{%
+\subsection{Problématique}\label{probluxe9matique}}
+
+Nous posons deux questions.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Des représentations audio gelées, pré-entraînées sur d'autres données,
+  font-elles apparaître sans étiquettes une structure liée à la
+  pathologie respiratoire ?
+\item
+  Quel pouvoir prédictif gardent-elles pour le statut COVID-19 quand on
+  empêche toute fuite d'information entre participants, et qu'est-ce qui
+  porte ce pouvoir prédictif ?
+\end{enumerate}
+
+\hypertarget{duxe9marche}{%
+\subsection{Démarche}\label{duxe9marche}}
+
+Nous suivons les consignes du projet : séparation des données avant tout
+prétraitement, comparaison d'une baseline simple à plusieurs modèles
+plus avancés, validation groupée par participant, encodeurs gelés et
+vecteurs sauvegardés, au moins deux encodeurs et une réduction de
+dimension, analyse d'interprétabilité, données ouvertes, démonstration
+déployable et dépôt Git reproductible.
+
+\hypertarget{uxe9luxe9ments-thuxe9oriques}{%
+\section{Éléments théoriques}\label{uxe9luxe9ments-thuxe9oriques}}
+
+\hypertarget{repruxe9sentations-du-signal-audio}{%
+\subsection{Représentations du signal
+audio}\label{repruxe9sentations-du-signal-audio}}
+
+\textbf{MFCC.} Le signal est découpé en trames de 32 ms. Sur chaque
+trame, on calcule le spectre de puissance, on le projette sur 64 filtres
+répartis selon l'échelle de Mel (proche de la perception humaine des
+hauteurs), on prend le logarithme puis une transformée en cosinus
+discrète. Les 20 premiers coefficients décrivent l'enveloppe spectrale.
+On y ajoute leurs dérivées temporelles Δ et ΔΔ, puis on résume chaque
+coefficient par sa moyenne et son écart-type sur l'enregistrement, soit
+120 dimensions. C'est notre représentation de référence : elle est
+classique, rapide et sans apprentissage.
+
+\textbf{wav2vec 2.0} \cite{r2}. Un encodeur convolutif transforme le
+signal brut en une suite de vecteurs (un toutes les 20 ms), qu'un
+Transformer de 12 couches contextualise. Le modèle est pré-entraîné sur
+960 heures de parole anglaise (LibriSpeech) : on masque une partie des
+vecteurs et le réseau doit retrouver, parmi des distracteurs, la version
+quantifiée du segment masqué (perte contrastive). Nous prenons la sortie
+de la couche 6, moyennée dans le temps (768 dimensions), car les couches
+intermédiaires gardent plus d'information acoustique que les dernières,
+spécialisées vers les phonèmes.
+
+\textbf{CLAP} \cite{r3}. CLAP aligne un encodeur audio et un encodeur de
+texte par apprentissage contrastif sur des paires son-description.
+L'encodeur audio utilisé, HTS-AT \cite{r4}, est un Transformer
+hiérarchique à fenêtres glissantes appliqué au spectrogramme. Il a été
+entraîné sur des sons généraux, pas seulement de la parole. Nous
+utilisons l'embedding audio projeté (512 dimensions), calculé sur les
+dix premières secondes rééchantillonnées à 48 kHz.
+
+\textbf{BEATs} \cite{r5}. BEATs découpe le spectrogramme en patchs et
+les traite par un Transformer. Il est pré-entraîné sur AudioSet (environ
+deux millions d'extraits de sons variés) à prédire, pour les patchs
+masqués, des étiquettes discrètes produites par un tokenizer acoustique,
+lui-même affiné de façon itérative. Nous utilisons la version iter3+
+affinée sur AudioSet (AS2M), et la dernière couche moyennée dans le
+temps (768 dimensions).
+
+Dans les trois cas, l'encodeur reste gelé : aucun poids n'est modifié,
+les vecteurs sont extraits une fois puis sauvegardés.
+
+\hypertarget{ruxe9duction-de-dimension}{%
+\subsection{Réduction de dimension}\label{ruxe9duction-de-dimension}}
+
+L'analyse en composantes principales (ACP) projette les données sur les
+directions de plus grande variance. Nous gardons le nombre de
+composantes qui explique 95 \% de la variance. UMAP \cite{r6} construit
+un graphe des plus proches voisins dans l'espace d'origine, puis cherche
+une représentation de faible dimension qui en préserve la structure
+locale. Elle sert ici à la visualisation (2 dimensions) et au clustering
+par densité (10 dimensions).
+
+\hypertarget{clustering-et-mesures-daccord}{%
+\subsection{Clustering et mesures
+d'accord}\label{clustering-et-mesures-daccord}}
+
+K-means partitionne les points en k groupes en minimisant la variance
+intra-groupe ; k est choisi entre 2 et 8 par le coefficient de
+silhouette. Le mélange gaussien (GMM, covariance diagonale) modélise la
+densité par k gaussiennes estimées par l'algorithme EM ; k est choisi
+par le critère BIC. HDBSCAN \cite{r7} construit une hiérarchie de
+clusters par densité et garde les plus stables ; il fixe lui-même le
+nombre de groupes et peut laisser des points hors cluster (bruit).
+
+Le coefficient de silhouette, entre −1 et 1, compare la distance moyenne
+d'un point à son groupe et au groupe voisin, sans étiquette. Pour
+comparer une partition à des étiquettes connues, nous utilisons l'indice
+de Rand ajusté (ARI) \cite{r8}, qui vaut 0 pour un accord dû au hasard
+et 1 pour un accord parfait, et l'information mutuelle normalisée (NMI),
+entre 0 et 1.
+
+\hypertarget{classifieurs}{%
+\subsection{Classifieurs}\label{classifieurs}}
+
+Deux baselines servent de point de comparaison. La première (Dummy)
+prédit toujours la proportion de positifs du train ; son AUC vaut 0,5
+par construction. La seconde est une régression logistique régularisée
+(L2, C = 0,1), modèle linéaire simple. Les modèles plus avancés sont un
+SVM à noyau gaussien (RBF), le même SVM précédé d'une ACP, LightGBM
+\cite{r9} (gradient boosting d'arbres de décision) et un kNN à 15
+voisins pondérés par la distance. Toutes les classes sont pondérées pour
+compenser le déséquilibre (35 \% de positifs).
+
+\hypertarget{validation-et-fuite-de-donnuxe9es}{%
+\subsection{Validation et fuite de
+données}\label{validation-et-fuite-de-donnuxe9es}}
+
+Chaque participant fournit jusqu'à quatre enregistrements. Si deux
+enregistrements d'une même personne se retrouvent de part et d'autre
+d'une séparation train/validation, le modèle peut s'appuyer sur la voix
+ou le micro de cette personne. Nous utilisons donc
+\texttt{StratifiedGroupKFold}, qui place tous les enregistrements d'un
+participant dans le même pli tout en équilibrant la proportion de
+positifs. Les hyperparamètres sont vérifiés par validation croisée
+imbriquée \cite{r12} : une boucle interne choisit les hyperparamètres,
+une boucle externe mesure la performance du choix.
+
+\hypertarget{muxe9triques-de-classification}{%
+\subsection{Métriques de
+classification}\label{muxe9triques-de-classification}}
+
+L'aire sous la courbe ROC (AUC) est la probabilité qu'un positif tiré au
+hasard reçoive un score plus élevé qu'un négatif tiré au hasard. Elle ne
+dépend pas du seuil. Pour décider, il faut un seuil : nous le
+choisissons par l'indice de Youden \cite{r13} (sensibilité + spécificité
+− 1 maximal) sur des prédictions hors-pli internes au train, jamais sur
+les données évaluées. Nous rapportons alors la sensibilité (part des
+positifs détectés) et la spécificité (part des négatifs reconnus).
+L'incertitude de l'AUC sur le test est estimée par bootstrap (2 000
+rééchantillonnages des participants).
+
+\hypertarget{interpruxe9tabilituxe9-et-duxe9tection-danomalies}{%
+\subsection{Interprétabilité et détection
+d'anomalies}\label{interpruxe9tabilituxe9-et-duxe9tection-danomalies}}
+
+L'importance par permutation mesure la baisse d'AUC quand on mélange
+aléatoirement une variable, ce qui casse son lien avec la cible. Les
+valeurs SHAP \cite{r14} répartissent la prédiction d'un modèle entre ses
+variables selon la valeur de Shapley de la théorie des jeux ; pour les
+arbres, elles se calculent exactement (TreeExplainer).
+
+Enfin, une approche par détection d'anomalies traite les positifs comme
+des écarts à une normalité apprise sur les seuls négatifs. Isolation
+Forest \cite{r15} isole les points par des coupures aléatoires : un
+point anormal est isolé en peu de coupures. Le Local Outlier Factor
+(LOF) \cite{r16} compare la densité locale d'un point à celle de ses
+voisins.
+
+\hypertarget{donnuxe9es-et-exploration}{%
+\section{Données et exploration}\label{donnuxe9es-et-exploration}}
+
+\hypertarget{source-et-sous-ensemble}{%
+\subsection{Source et sous-ensemble}\label{source-et-sous-ensemble}}
+
+Les données viennent du dépôt public Coswara (licence CC BY 4.0)
+\cite{r1}. Le corpus complet pèse plusieurs dizaines de gigaoctets ;
+nous avons téléchargé 22 dossiers de dates : le 2 mai 2020 (surtout des
+participants sains) et les dossiers du 20 août 2020 au 16 août 2021
+(plus riches en positifs). Le script \texttt{00\_fetch\_subset.sh}
+n'extrait des archives que les quatre enregistrements respiratoires de
+chaque participant : respiration profonde, respiration superficielle,
+toux forte et toux légère.
+
+Le statut binaire est défini ainsi :
+
+\begin{itemize}
+\tightlist
+\item
+  COVID+ : \texttt{positive\_mild}, \texttt{positive\_moderate},
+  \texttt{positive\_asymp} ;
+\item
+  COVID− : \texttt{healthy}, \texttt{no\_resp\_illness\_exposed},
+  \texttt{resp\_illness\_not\_identified}, \texttt{recovered\_full} ;
+\item
+  les participants \texttt{under\_validation}, dont le statut n'est pas
+  connu, sont exclus.
+\end{itemize}
+
+On obtient 954 participants, dont 334 positifs (35,0 \%).
+
+\hypertarget{exploration}{%
+\subsection{Exploration}\label{exploration}}
+
+\begin{longtable}[]{@{}lllll@{}}
+\caption{Composition du sous-ensemble par split.}\tabularnewline
+\toprule\noalign{}
+variable & modalité & train & test & total \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+variable & modalité & train & test & total \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+statut déclaré & sain (\texttt{healthy}) & 335 & 87 & 422 \\
+& exposé sans maladie respiratoire & 83 & 19 & 102 \\
+& guéri (\texttt{recovered\_full}) & 56 & 13 & 69 \\
+& maladie respiratoire non identifiée & 22 & 5 & 27 \\
+& positif léger & 176 & 49 & 225 \\
+& positif modéré & 56 & 13 & 69 \\
+& positif asymptomatique & 35 & 5 & 40 \\
+sexe & homme & 524 & 123 & 647 \\
+& femme & 238 & 68 & 306 \\
+& autre & 1 & 0 & 1 \\
+période & 2020 & 335 & 80 & 415 \\
+& 2021 & 428 & 111 & 539 \\
+total & & 763 & 191 & 954 \\
+\end{longtable}
+
+Après prétraitement, la durée utile médiane est de 9,3 s pour la
+respiration profonde, 6,5 s pour la respiration superficielle, 1,8 s
+pour la toux forte et 1,6 s pour la toux légère, avec 3 à 7 épisodes
+détectés par enregistrement.
+
+Trois constats orientent la suite. Les positifs sont plus âgés en
+moyenne (39,7 ans contre 34,3 ans). Les hommes représentent deux tiers
+des participants. Surtout, la part de positifs passe de 24 \% pour les
+enregistrements de 2020 à 43 \% pour ceux de 2021 : la date est liée au
+statut, en partie à cause de notre choix de dossiers. Ces variables
+peuvent servir de raccourcis au modèle ; nous les contrôlons au § 5.5.
+
+\begin{figure}
+\centering
+\includegraphics{figures/exploration.png}
+\caption{Exploration du sous-ensemble : statuts déclarés, âge par statut
+et durée utile par modalité après segmentation.}
+\end{figure}
+
+\hypertarget{muxe9thodologie}{%
+\section{Méthodologie}\label{muxe9thodologie}}
+
+\hypertarget{vue-densemble}{%
+\subsection{Vue d'ensemble}\label{vue-densemble}}
+
+La chaîne est entièrement scriptée (dossier \texttt{scripts/}, lancement
+par \texttt{run\_all.sh}) :
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+étape
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+script
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+rôle
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & \texttt{00\_fetch\_subset.sh} & téléchargement du sous-ensemble et
+des poids BEATs \\
+0b & \texttt{00b\_split.py} & séparation train / test par participant \\
+1 & \texttt{01\_preprocess.py} & rééchantillonnage, filtrage,
+segmentation, filtre qualité \\
+1b & \texttt{01b\_explore.py} & statistiques descriptives \\
+2 & \texttt{02\_embeddings.py} & extraction des vecteurs avec les
+encodeurs gelés \\
+3 & \texttt{03\_unsupervised.py} & ACP, UMAP, K-means, GMM, HDBSCAN \\
+4 & \texttt{04\_supervised.py} & baselines et classifieurs, CV groupée,
+test final \\
+5 & \texttt{05\_interpret.py} & permutation, SHAP, erreurs, facteurs de
+confusion \\
+6 & \texttt{06\_summary.py} & tableaux de synthèse \\
+7 & \texttt{07\_bootstrap\_test.py} & intervalles de confiance de l'AUC
+test \\
+8 & \texttt{08\_nested\_cv.py} & validation croisée imbriquée des
+hyperparamètres \\
+9 & \texttt{09\_anomaly.py} & détection d'anomalies \\
+\end{longtable}
+
+\hypertarget{suxe9paration-des-donnuxe9es}{%
+\subsection{Séparation des données}\label{suxe9paration-des-donnuxe9es}}
+
+La séparation est faite en premier, au niveau du participant : 80 \%
+pour le train (763 participants, 267 positifs) et 20 \% pour le test
+(191 participants, 67 positifs), stratifiée sur le statut, graine fixée.
+Le test n'est lu qu'une fois, pour l'évaluation finale des modèles
+choisis. Tout ce qui s'ajuste (standardisation, ACP, UMAP, classifieurs,
+seuil de décision) est ajusté sur le train ou, en validation croisée,
+sur le pli d'entraînement.
+
+\hypertarget{pruxe9traitement}{%
+\subsection{Prétraitement}\label{pruxe9traitement}}
+
+Chaque enregistrement est :
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  rééchantillonné à 16 kHz en mono ;
+\item
+  filtré par un passe-haut de Butterworth d'ordre 4 à 50 Hz, appliqué
+  dans les deux sens (sans déphasage) pour retirer le ronflement et les
+  bruits de manipulation ;
+\item
+  normalisé par son maximum d'amplitude ;
+\item
+  segmenté par énergie : les zones à moins de 30 dB (toux) ou 40 dB
+  (respiration, plus faible) sous le maximum sont retirées, les épisodes
+  séparés de moins de 100 ms sont fusionnés, ceux de moins de 0,15 s
+  (toux) ou 0,3 s (respiration) sont écartés, et les épisodes restants
+  sont concaténés.
+\end{enumerate}
+
+Les enregistrements annotés de mauvaise qualité (note 0) par l'équipe
+Coswara sont écartés (486 sur 3 816), ainsi que ceux où aucun épisode
+n'est détecté (45). Il reste 3 285 enregistrements. Ces opérations
+n'apprennent aucun paramètre sur les données, elles ne créent donc pas
+de fuite.
+
+\hypertarget{extraction-des-embeddings}{%
+\subsection{Extraction des embeddings}\label{extraction-des-embeddings}}
+
+Chaque enregistrement nettoyé passe dans les quatre encodeurs (§ 2.1),
+en mode inférence, sans gradient. Les sorties sont moyennées dans le
+temps pour obtenir un vecteur par enregistrement, puis sauvegardées au
+format Parquet (\texttt{donnees/embeddings/}). Pour limiter la mémoire,
+wav2vec 2.0 et BEATs lisent au plus 30 s, CLAP les 10 premières secondes
+(sa fenêtre native). Les poids proviennent de Hugging Face :
+\texttt{facebook/wav2vec2-base}, \texttt{laion/clap-htsat-unfused} et,
+pour BEATs, une copie du fichier officiel
+\texttt{BEATs\_iter3\_plus\_AS2M.pt} (dépôt
+\texttt{lpepino/beats\_ckpts}), chargée en mode « poids seuls », avec le
+code source de Microsoft (licence MIT) copié dans
+\texttt{third\_party/beats/}.
+
+\hypertarget{analyse-non-supervisuxe9e}{%
+\subsection{Analyse non supervisée}\label{analyse-non-supervisuxe9e}}
+
+Pour chaque encodeur et chaque modalité, sur les seuls participants du
+train : standardisation, puis K-means et GMM sur l'espace ACP à 95 \%,
+et HDBSCAN sur l'espace UMAP à 10 dimensions (taille minimale de cluster
+: 2 \% des points). Les partitions sont comparées par ARI et NMI au
+statut COVID, à une étiquette à trois classes (sain sans symptôme,
+symptomatique non COVID, COVID+), à la présence de symptômes, au sexe et
+à la période d'enregistrement.
+
+\hypertarget{analyse-supervisuxe9e}{%
+\subsection{Analyse supervisée}\label{analyse-supervisuxe9e}}
+
+Trois configurations sont évaluées pour chaque encodeur :
+
+\begin{itemize}
+\tightlist
+\item
+  une modalité à la fois (un enregistrement par participant) ;
+\item
+  la fusion : concaténation des quatre vecteurs d'un participant
+  (participants complets seulement) ;
+\item
+  « pooled » : les quatre enregistrements d'un participant comme quatre
+  exemples distincts. Cette configuration est évaluée deux fois, avec
+  une validation groupée et une validation non groupée, pour mesurer
+  l'effet de la fuite.
+\end{itemize}
+
+Chacun des six classifieurs (§ 2.4) est évalué par
+\texttt{StratifiedGroupKFold} à 5 plis, répété 3 fois avec des graines
+différentes. Dans chaque pli, le seuil de Youden est choisi sur des
+prédictions hors-pli obtenues par une validation interne à 3 plis, elle
+aussi groupée. Le meilleur modèle de chaque encodeur est choisi sur
+l'AUC de validation croisée, puis réentraîné sur tout le train et évalué
+une seule fois sur le test.
+
+\hypertarget{validation-croisuxe9e-imbriquuxe9e}{%
+\subsection{Validation croisée
+imbriquée}\label{validation-croisuxe9e-imbriquuxe9e}}
+
+Les hyperparamètres de § 4.6 ont été fixés a priori. Pour vérifier que
+ce choix ne favorise pas un encodeur, nous refaisons l'évaluation de la
+régression logistique, du SVM et de LightGBM par validation croisée
+imbriquée sur la toux forte et la respiration profonde. La boucle
+externe (5 plis groupés) estime la performance. Dans chaque pli externe,
+une recherche sur grille (\texttt{GridSearchCV}, 3 plis groupés) choisit
+C pour la régression logistique, C et γ pour le SVM, le nombre de
+feuilles et le taux d'apprentissage pour LightGBM.
+
+\hypertarget{interpruxe9tabilituxe9-erreurs-et-facteurs-de-confusion}{%
+\subsection{Interprétabilité, erreurs et facteurs de
+confusion}\label{interpruxe9tabilituxe9-erreurs-et-facteurs-de-confusion}}
+
+Pour les modèles retenus, nous calculons l'importance par permutation
+(10 répétitions, AUC sur le test) et, pour LightGBM sur les MFCC, les
+valeurs SHAP. L'analyse porte sur la toux forte pour les trois encodeurs
+(MFCC, CLAP, BEATs) afin de les comparer sur la même modalité. Nous
+mesurons aussi le taux d'erreur sur le test par sous-groupe (statut
+détaillé, symptômes, sexe, âge, période). Enfin, pour estimer les
+raccourcis possibles, nous testons si les mêmes vecteurs prédisent le
+sexe et la période d'enregistrement, et si l'AUC COVID se maintient
+quand on se restreint à une seule période.
+
+\hypertarget{duxe9tection-danomalies}{%
+\subsection{Détection d'anomalies}\label{duxe9tection-danomalies}}
+
+Pour chaque encodeur et chaque modalité, Isolation Forest et LOF sont
+entraînés sur les seuls négatifs du pli d'entraînement (validation
+croisée groupée à 5 plis sur le train), après standardisation et ACP. Le
+score d'anomalie sert de score de prédiction sur le pli de validation,
+et nous en mesurons l'AUC.
+
+\hypertarget{duxe9monstration-et-duxe9ploiement}{%
+\subsection{Démonstration et
+déploiement}\label{duxe9monstration-et-duxe9ploiement}}
+
+\texttt{app/app.py} est une interface Gradio. L'utilisateur dépose ou
+enregistre un son. L'application applique exactement le prétraitement et
+l'encodeur de l'entraînement, puis le modèle sauvegardé, et affiche le
+score, le seuil et le signal segmenté. Un \texttt{Dockerfile} permet de
+déployer l'application sur n'importe quel serveur, et la même
+arborescence peut être publiée telle quelle comme Space Hugging Face.
+
+\hypertarget{ruxe9sultats}{%
+\section{Résultats}\label{ruxe9sultats}}
+
+\hypertarget{structure-non-supervisuxe9e}{%
+\subsection{Structure non
+supervisée}\label{structure-non-supervisuxe9e}}
+
+Aucune partition ne retrouve le statut COVID. Sur les 48 combinaisons (4
+encodeurs, 4 modalités, 3 méthodes), l'ARI avec le statut COVID ne
+dépasse pas 0,12 et la NMI 0,07. Le maximum est obtenu par K-means à
+deux groupes sur la respiration profonde encodée par CLAP, ce qui reste
+un accord très faible.
+
+HDBSCAN trouve des groupes denses dans l'espace UMAP (silhouette de 0,29
+à 0,55, jusqu'à 50 \% de points classés comme bruit). Ces groupes ne
+correspondent pas davantage au sexe ou à la période d'enregistrement :
+la NMI reste inférieure ou égale à 0,03 pour ces deux variables. K-means
+et le GMM retiennent deux groupes dans 26 cas sur 32, avec des
+silhouettes faibles (−0,04 à 0,27). L'espace des embeddings n'a donc pas
+de structure discrète nette, et ce qui le structure n'est pas la
+maladie.
+
+\begin{figure}
+\centering
+\includegraphics{figures/umap_beats.png}
+\caption{Projections UMAP des embeddings BEATs, sur le train. En haut,
+points colorés par statut COVID ; en bas, par cluster HDBSCAN (gris :
+bruit).}
+\end{figure}
+
+\hypertarget{baselines-et-moduxe8les-avancuxe9s}{%
+\subsection{Baselines et modèles
+avancés}\label{baselines-et-moduxe8les-avancuxe9s}}
+
+La figure 3 et le tableau 2 donnent l'AUC en validation croisée groupée
+du meilleur classifieur pour chaque encodeur et chaque modalité.
+
+\begin{figure}
+\centering
+\includegraphics{figures/auc_encodeurs.png}
+\caption{AUC en validation croisée groupée (5 plis × 3 répétitions) du
+meilleur classifieur, par encodeur et par modalité. Barres d'erreur :
+écart-type entre plis.}
+\end{figure}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\caption{AUC en CV groupée sur le train, meilleur classifieur de chaque
+case (le nom du classifieur est entre parenthèses).}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+modalité
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+MFCC
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+wav2vec 2.0
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+CLAP
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+BEATs
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+modalité
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+MFCC
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+wav2vec 2.0
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+CLAP
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+BEATs
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+respiration profonde & 0,688 (LightGBM) & 0,724 (ACP+SVM) & 0,702 (SVM)
+& \textbf{0,741} (ACP+SVM) \\
+respiration superficielle & 0,613 (SVM) & 0,638 (LightGBM) & 0,632
+(LightGBM) & \textbf{0,691} (ACP+SVM) \\
+toux forte & 0,683 (SVM) & 0,664 (ACP+SVM) & 0,746 (SVM) &
+\textbf{0,764} (ACP+SVM) \\
+toux légère & 0,682 (LightGBM) & 0,662 (SVM) & 0,717 (LightGBM) &
+\textbf{0,735} (SVM) \\
+fusion des 4 modalités & 0,653 (LightGBM) & 0,685 (LightGBM) & 0,739
+(LightGBM) & \textbf{0,739} (ACP+SVM) \\
+\end{longtable}
+
+Pour situer ces valeurs, le tableau 3 compare, sur la toux forte, les
+deux baselines aux modèles plus avancés.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\caption{Baselines et modèles avancés sur la toux forte (AUC en CV
+groupée).}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+classifieur
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+MFCC
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+wav2vec 2.0
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+CLAP
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+BEATs
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+classifieur
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+MFCC
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+wav2vec 2.0
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+CLAP
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+BEATs
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dummy (baseline triviale) & 0,500 & 0,500 & 0,500 & 0,500 \\
+Régression logistique (baseline simple) & 0,639 & 0,611 & 0,737 &
+0,700 \\
+kNN & 0,600 & 0,608 & 0,729 & 0,703 \\
+LightGBM & 0,680 & 0,650 & 0,734 & 0,743 \\
+SVM RBF & 0,683 & 0,662 & 0,746 & 0,762 \\
+ACP + SVM RBF & 0,682 & 0,664 & 0,743 & \textbf{0,764} \\
+\end{longtable}
+
+Quatre constats se dégagent.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Tous les modèles dépassent nettement le hasard. La baseline simple de
+  référence, une régression logistique sur les MFCC, atteint 0,639 sur
+  la toux forte ; le meilleur modèle (BEATs, ACP + SVM) gagne 0,125
+  point d'AUC sur elle.
+\item
+  Le choix de la représentation compte plus que celui du classifieur.
+  Sur CLAP, la régression logistique (0,737) est à moins de 0,01 du SVM.
+  Sur MFCC, aucun classifieur ne dépasse 0,69.
+\item
+  BEATs est le meilleur encodeur dans les cinq configurations (à égalité
+  avec CLAP pour la fusion). BEATs et CLAP, entraînés sur des sons
+  généraux, battent les MFCC partout. wav2vec 2.0, entraîné sur de la
+  parole, ne se distingue que sur la respiration profonde.
+\item
+  La fusion par concaténation n'apporte rien par rapport à la meilleure
+  modalité seule, et la respiration superficielle est la modalité la
+  moins informative. L'ACP avant le SVM change l'AUC de moins de 0,01
+  avec 3 à 10 fois moins de dimensions.
+\end{enumerate}
+
+\hypertarget{validation-croisuxe9e-imbriquuxe9e-1}{%
+\subsection{Validation croisée
+imbriquée}\label{validation-croisuxe9e-imbriquuxe9e-1}}
+
+\begin{longtable}[]{@{}lllll@{}}
+\caption{AUC par validation croisée imbriquée (hyperparamètres choisis
+par grid search interne groupé).}\tabularnewline
+\toprule\noalign{}
+encodeur & modalité & régression logistique & SVM & LightGBM \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+encodeur & modalité & régression logistique & SVM & LightGBM \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+MFCC & toux forte & 0,664 & 0,682 & 0,664 \\
+MFCC & respiration profonde & 0,673 & 0,687 & 0,701 \\
+wav2vec 2.0 & toux forte & 0,667 & 0,657 & 0,653 \\
+wav2vec 2.0 & respiration profonde & 0,729 & 0,715 & 0,724 \\
+CLAP & toux forte & 0,722 & 0,740 & 0,733 \\
+CLAP & respiration profonde & 0,722 & 0,712 & 0,711 \\
+BEATs & toux forte & 0,732 & \textbf{0,759} & 0,748 \\
+BEATs & respiration profonde & 0,733 & 0,739 & 0,722 \\
+\end{longtable}
+
+L'optimisation des hyperparamètres déplace les AUC de quelques centièmes
+au plus, dans les deux sens. La régression logistique gagne le plus
+(jusqu'à +0,06 pour wav2vec 2.0 sur la respiration profonde), car la
+valeur C = 0,1 fixée a priori était trop forte pour certains encodeurs.
+Le classement des encodeurs ne change pas : BEATs puis CLAP sur la toux
+forte. Les hyperparamètres fixés à la main ne biaisent donc pas la
+comparaison.
+
+\hypertarget{test-final}{%
+\subsection{Test final}\label{test-final}}
+
+Le meilleur modèle de chaque encodeur, choisi sur la CV, est réentraîné
+sur tout le train et évalué une seule fois sur le test.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\caption{Évaluation sur le test (IC à 95 \% par bootstrap, 2 000
+tirages).}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+encodeur
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+configuration
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+AUC CV
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+AUC test {[}IC 95 \%{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+sensibilité
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+spécificité
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+encodeur
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+configuration
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+AUC CV
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+AUC test {[}IC 95 \%{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+sensibilité
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+spécificité
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+MFCC & resp. profonde, LightGBM & 0,688 & 0,753 {[}0,66 ; 0,83{]} & 0,70
+& 0,68 \\
+wav2vec 2.0 & resp. profonde, ACP+SVM & 0,724 & 0,767 {[}0,67 ; 0,85{]}
+& 0,65 & 0,77 \\
+CLAP & toux forte, SVM & 0,746 & 0,764 {[}0,68 ; 0,84{]} & 0,73 &
+0,68 \\
+BEATs & toux forte, ACP+SVM & \textbf{0,764} & \textbf{0,799} {[}0,72 ;
+0,87{]} & 0,74 & 0,76 \\
+\end{longtable}
+
+Le test confirme le classement de la CV : BEATs obtient la meilleure AUC
+(0,80) et le meilleur équilibre entre sensibilité et spécificité. Mais
+le test ne compte que 154 à 176 participants selon la modalité, et les
+intervalles de confiance se recoupent. Le test seul ne permet donc pas
+de dire qu'un encodeur est significativement meilleur ; c'est la
+cohérence entre la CV répétée, la CV imbriquée et le test qui appuie la
+conclusion. Les AUC de test un peu supérieures à celles de la CV sont
+compatibles avec la variance d'un petit échantillon.
+
+\hypertarget{effet-de-la-fuite-entre-participants}{%
+\subsection{Effet de la fuite entre
+participants}\label{effet-de-la-fuite-entre-participants}}
+
+\begin{longtable}[]{@{}llll@{}}
+\caption{Configuration « pooled » (4 enregistrements par participant) :
+AUC en CV non groupée et groupée.}\tabularnewline
+\toprule\noalign{}
+encodeur, classifieur & CV non groupée & CV groupée & écart \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+encodeur, classifieur & CV non groupée & CV groupée & écart \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+MFCC, kNN & 0,674 & 0,613 & \textbf{+0,061} \\
+MFCC, SVM & 0,713 & 0,672 & +0,041 \\
+wav2vec 2.0, SVM & 0,710 & 0,674 & +0,036 \\
+CLAP, SVM & 0,728 & 0,708 & +0,020 \\
+BEATs, SVM & 0,795 & 0,743 & +0,052 \\
+\end{longtable}
+
+Quand la même personne apparaît en apprentissage et en validation, l'AUC
+est surestimée de 2 à 6 points, pour tous les encodeurs et tous les
+classifieurs. Le kNN, qui s'appuie directement sur les voisins les plus
+proches, est le plus touché. BEATs l'est aussi (+0,05) : c'est
+l'encodeur qui code le mieux l'identité de la personne (§ 5.6). Une
+validation non groupée aurait fait passer BEATs de 0,74 à près de 0,80,
+sans aucun gain réel.
+
+\hypertarget{interpruxe9tabilituxe9-erreurs-et-facteurs-de-confusion-1}{%
+\subsection{Interprétabilité, erreurs et facteurs de
+confusion}\label{interpruxe9tabilituxe9-erreurs-et-facteurs-de-confusion-1}}
+
+\textbf{Variables utiles (MFCC, toux forte, LightGBM).} L'importance par
+permutation et les valeurs SHAP désignent les mêmes variables : les
+moyennes des MFCC 4, 6 et 16, et la dispersion des ΔΔ-MFCC 6, 8 et 12.
+Les premières décrivent la forme de l'enveloppe spectrale dans les
+fréquences moyennes, les secondes la vitesse à laquelle le spectre
+change. Aucune variable ne domine : la plus importante ne fait perdre
+que 0,014 d'AUC quand on la permute. Pour CLAP et BEATs, les dimensions
+n'ont pas de sens physique et la plus importante coûte moins de 0,004
+d'AUC : l'information est répartie sur de nombreuses dimensions.
+
+\begin{figure}
+\centering
+\includegraphics{figures/shap_mfcc_cough-heavy_LightGBM.png}
+\caption{Valeurs SHAP du modèle LightGBM sur les MFCC de la toux forte
+(test) : les 15 variables les plus influentes.}
+\end{figure}
+
+\textbf{Erreurs par sous-groupe (test).} Avec BEATs, le taux d'erreur
+est de 17 \% chez les positifs modérés, 27 \% chez les positifs légers
+et 40 \% chez les positifs asymptomatiques (5 cas seulement). Les
+modèles détectent donc mieux les formes symptomatiques. Les femmes sont
+plus souvent mal classées que les hommes : 30 \% contre 21 \% avec
+BEATs, 41 \% contre 24 \% avec CLAP. Elles sont aussi deux fois moins
+nombreuses dans le train.
+
+\textbf{Facteurs de confusion.} Le tableau 7 résume les contrôles faits
+en CV groupée sur le train, avec les mêmes vecteurs et un classifieur
+LightGBM.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\caption{Ce que les embeddings permettent de prédire
+(AUC).}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+cible
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+MFCC
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+CLAP
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+BEATs
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+cible
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+MFCC
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+CLAP
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+BEATs
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+sexe & 0,81 & 0,82 & 0,85 \\
+période (2020 ou 2021) & 0,62 & 0,60 & 0,63 \\
+COVID, enregistrements de 2020 seulement (73 positifs) & 0,58 & 0,61 &
+0,65 \\
+COVID, enregistrements de 2021 seulement (175 positifs) & 0,67 & 0,76 &
+0,74 \\
+\end{longtable}
+
+Les embeddings codent très bien le sexe, et un peu la période. À
+l'intérieur d'une seule période, l'AUC COVID se maintient en 2021 (0,74
+à 0,76 pour CLAP et BEATs) mais baisse en 2020, où les positifs sont
+moins nombreux. Le signal ne se réduit donc pas à la date
+d'enregistrement, mais une part de confusion liée aux conditions de
+collecte (appareil, variant, protocole) ne peut pas être exclue.
+
+\hypertarget{duxe9tection-danomalies-1}{%
+\subsection{Détection d'anomalies}\label{duxe9tection-danomalies-1}}
+
+\begin{longtable}[]{@{}lllll@{}}
+\caption{AUC du score d'anomalie appris sur les seuls négatifs (CV
+groupée, meilleur des deux détecteurs).}\tabularnewline
+\toprule\noalign{}
+modalité & MFCC & wav2vec 2.0 & CLAP & BEATs \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+modalité & MFCC & wav2vec 2.0 & CLAP & BEATs \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+respiration profonde & 0,65 & 0,49 & 0,63 & 0,60 \\
+respiration superficielle & 0,58 & 0,53 & 0,62 & 0,59 \\
+toux forte & 0,57 & 0,51 & 0,64 & 0,61 \\
+toux légère & 0,54 & 0,51 & 0,53 & 0,52 \\
+\end{longtable}
+
+Traiter les positifs comme des anomalies donne des AUC de 0,49 à 0,65,
+bien en dessous de l'approche supervisée (0,61 à 0,76). Les sons des
+positifs ne sont pas atypiques au sens d'Isolation Forest ou de LOF : ce
+qui rend un enregistrement atypique (bruit, micro, locuteur) n'est pas
+la maladie. Ce résultat rejoint celui du § 5.1.
+
+\hypertarget{duxe9monstration}{%
+\subsection{Démonstration}\label{duxe9monstration}}
+
+L'application Gradio a été testée de bout en bout : un enregistrement de
+toux forte du corpus est prétraité, encodé par CLAP, puis classé par le
+SVM sauvegardé ; l'interface renvoie le score, le seuil et le signal
+segmenté. Le modèle par défaut est CLAP + SVM, plus léger à déployer que
+BEATs (dont le fichier de poids pèse 360 Mo) pour une AUC proche. Le
+modèle BEATs se charge avec l'option \texttt{-\/-bundle}.
+
+\hypertarget{discussion}{%
+\section{Discussion}\label{discussion}}
+
+\hypertarget{structure-sans-uxe9tiquettes}{%
+\subsection{Structure sans
+étiquettes}\label{structure-sans-uxe9tiquettes}}
+
+Les encodeurs gelés ne font pas apparaître de structure liée au COVID
+sans supervision. Ni le clustering ni la détection d'anomalies ne
+séparent les positifs. Ce que ces représentations organisent en
+priorité, c'est la personne : son sexe se prédit avec une AUC supérieure
+à 0,8, alors que le COVID plafonne vers 0,76. C'est cohérent avec leur
+pré-entraînement, qui récompense la description du son, pas celle de
+l'état de santé de celui qui le produit.
+
+\hypertarget{pouvoir-pruxe9dictif}{%
+\subsection{Pouvoir prédictif}\label{pouvoir-pruxe9dictif}}
+
+Une information liée au COVID existe bien dans ces vecteurs, mais elle
+est faible et diffuse. Avec une validation qui empêche la fuite, l'AUC
+atteint 0,76 en CV et 0,80 sur le test pour le meilleur modèle. Les
+encodeurs entraînés sur des sons variés (BEATs, CLAP) font mieux que les
+MFCC et que wav2vec 2.0, et la toux forte est la modalité la plus
+informative. Ces ordres de grandeur sont ceux de la littérature sur
+Coswara \cite{r1} et restent loin de ce qu'exige un test de dépistage :
+à 74 \% de sensibilité, un quart des positifs passent inaperçus.
+
+\hypertarget{poids-du-protocole-duxe9valuation}{%
+\subsection{Poids du protocole
+d'évaluation}\label{poids-du-protocole-duxe9valuation}}
+
+L'écart de 2 à 6 points entre validation groupée et non groupée est du
+même ordre que les écarts entre encodeurs. Un protocole qui ne groupe
+pas par participant aurait donc pu changer les conclusions. C'est le
+principal enseignement méthodologique du projet, conforme aux mises en
+garde de \cite{r10} et \cite{r11}.
+
+\hypertarget{instabilituxe9-du-seuil-pour-lightgbm}{%
+\subsection{Instabilité du seuil pour
+LightGBM}\label{instabilituxe9-du-seuil-pour-lightgbm}}
+
+La version précédente du projet rapportait, pour LightGBM sur le test,
+des sensibilités très basses (0,13 à 0,50) et des spécificités élevées
+(0,85 à 0,97). La nouvelle exécution, avec des versions plus récentes
+des bibliothèques, donne exactement les mêmes AUC mais un déséquilibre
+inverse : sensibilités de 0,44 à 0,84, spécificités de 0,41 à 0,77. Les
+SVM, eux, donnent les mêmes valeurs d'une exécution à l'autre. Le seuil
+de Youden est choisi sur les probabilités de modèles entraînés sur deux
+tiers du train, puis appliqué au modèle réentraîné sur tout le train ;
+pour le boosting, ces deux distributions de probabilités diffèrent et le
+seuil transféré est instable. Nous retenons donc l'AUC comme critère
+principal, et les métriques à seuil comme indicatives.
+
+\hypertarget{limites}{%
+\subsection{Limites}\label{limites}}
+
+\begin{itemize}
+\tightlist
+\item
+  Sous-ensemble de 954 participants sur environ 2 700, choisi pour sa
+  proportion de positifs, ce qui lie la date au statut.
+\item
+  Statut et symptômes déclarés par les participants ; type de test COVID
+  variable.
+\item
+  Test de 154 à 176 participants : intervalles de confiance larges.
+\item
+  Une seule couche testée pour wav2vec 2.0 et BEATs ; CLAP limité aux 10
+  premières secondes ; agrégation par simple moyenne temporelle.
+\item
+  Pas d'appariement sur l'âge et le sexe, alors que les positifs sont
+  plus âgés.
+\end{itemize}
+
+\hypertarget{pistes}{%
+\subsection{Pistes}\label{pistes}}
+
+Refaire l'étude sur le corpus complet avec un test temporel
+(participants les plus récents en test) ; apparier les groupes sur
+l'âge, le sexe et la période ; comparer les couches des encodeurs ;
+agréger les modalités au niveau des scores plutôt que des vecteurs ;
+affiner légèrement un encodeur avec une validation groupée stricte.
+
+\hypertarget{conclusion}{%
+\section{Conclusion}\label{conclusion}}
+
+Nous avons construit une chaîne complète et reproductible, du
+téléchargement des données Coswara jusqu'à une démonstration déployable,
+pour évaluer quatre représentations audio gelées sur la détection du
+COVID-19 à partir de la toux et de la respiration. Sans étiquettes,
+aucune structure liée à la maladie n'apparaît. Avec étiquettes, BEATs et
+CLAP dépassent la référence MFCC et la baseline logistique, avec une AUC
+de 0,76 en validation croisée groupée et de 0,80 sur le test pour BEATs,
+mais ce pouvoir prédictif reste modeste. Le résultat le plus solide
+porte sur la méthode : sans groupement par participant, l'AUC est
+surestimée de 2 à 6 points, et les mêmes vecteurs reconnaissent mieux la
+personne que sa maladie.
+
+\begin{thebibliography}{99}
+\bibitem{r1} N. Sharma, P. Krishnan, R. Kumar, S. Ramoji, S. R. Chetupalli, N. R., P. K. Ghosh, S. Ganapathy. « Coswara: A database of breathing, cough, and voice sounds for COVID-19 diagnosis ». \emph{Interspeech}, 2020.
+\bibitem{r2} A. Baevski, H. Zhou, A. Mohamed, M. Auli. « wav2vec 2.0: A framework for self-supervised learning of speech representations ». \emph{NeurIPS}, 2020.
+\bibitem{r3} Y. Wu, K. Chen, T. Zhang, Y. Hui, T. Berg-Kirkpatrick, S. Dubnov. « Large-scale contrastive language-audio pretraining with feature fusion and keyword-to-caption augmentation ». \emph{ICASSP}, 2023.
+\bibitem{r4} K. Chen, X. Du, B. Zhu, Z. Ma, T. Berg-Kirkpatrick, S. Dubnov. « HTS-AT: A hierarchical token-semantic audio transformer for sound classification and detection ». \emph{ICASSP}, 2022.
+\bibitem{r5} S. Chen, Y. Wu, C. Wang, S. Liu, D. Tompkins, Z. Chen, F. Wei. « BEATs: Audio pre-training with acoustic tokenizers ». \emph{ICML}, 2023.
+\bibitem{r6} L. McInnes, J. Healy, J. Melville. « UMAP: Uniform manifold approximation and projection for dimension reduction ». arXiv:1802.03426, 2018.
+\bibitem{r7} R. J. G. B. Campello, D. Moulavi, J. Sander. « Density-based clustering based on hierarchical density estimates ». \emph{PAKDD}, 2013.
+\bibitem{r8} L. Hubert, P. Arabie. « Comparing partitions ». \emph{Journal of Classification}, 2(1), 1985.
+\bibitem{r9} G. Ke et al. « LightGBM: A highly efficient gradient boosting decision tree ». \emph{NeurIPS}, 2017.
+\bibitem{r10} S. Kapoor, A. Narayanan. « Leakage and the reproducibility crisis in machine-learning-based science ». \emph{Patterns}, 4(9), 2023.
+\bibitem{r11} H. Coppock et al. « Audio-based AI classifiers show no evidence of improved COVID-19 screening over simple symptoms checkers ». \emph{Nature Machine Intelligence}, 6, 2024.
+\bibitem{r12} G. C. Cawley, N. L. C. Talbot. « On over-fitting in model selection and subsequent selection bias in performance evaluation ». \emph{Journal of Machine Learning Research}, 11, 2010.
+\bibitem{r13} W. J. Youden. « Index for rating diagnostic tests ». \emph{Cancer}, 3(1), 1950.
+\bibitem{r14} S. M. Lundberg, S.-I. Lee. « A unified approach to interpreting model predictions ». \emph{NeurIPS}, 2017.
+\bibitem{r15} F. T. Liu, K. M. Ting, Z.-H. Zhou. « Isolation forest ». \emph{IEEE ICDM}, 2008.
+\bibitem{r16} M. M. Breunig, H.-P. Kriegel, R. T. Ng, J. Sander. « LOF: Identifying density-based local outliers ». \emph{ACM SIGMOD}, 2000.
+\end{thebibliography}
+\appendix
+
+\hypertarget{conformituxe9-aux-consignes-du-projet}{%
+\section{Conformité aux consignes du
+projet}\label{conformituxe9-aux-consignes-du-projet}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+consigne
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+mise en œuvre
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+préparation et exploration des données & § 3, § 4.3 ;
+\texttt{01\_preprocess.py}, \texttt{01b\_explore.py} \\
+baseline simple contre au moins deux modèles avancés & Dummy et
+régression logistique contre SVM, ACP+SVM, LightGBM, kNN (§ 5.2) \\
+validation adaptée & \texttt{StratifiedGroupKFold} par participant, CV
+imbriquée (§ 4.6, § 4.7) \\
+pas de fuite, séparation avant tout prétraitement & split par
+participant en premier (§ 4.2), fuite mesurée (§ 5.5) \\
+encodeur gelé, vecteurs sauvegardés & \texttt{02\_embeddings.py},
+\texttt{donnees/embeddings/*.parquet} \\
+au moins deux encodeurs et une réduction de dimension & quatre
+représentations ; ACP et UMAP (§ 2.2, § 5.1) \\
+interprétabilité & permutation, SHAP, erreurs par sous-groupe,
+confusions (§ 5.6) \\
+données ouvertes & Coswara, CC BY 4.0 (§ 3.1) \\
+déploiement & application Gradio, \texttt{Dockerfile}, Space Hugging
+Face (§ 4.10, § 5.8) \\
+dépôt Git, code Python & dépôt GitHub de l'équipe ; scikit-learn,
+LightGBM, PyTorch, Hugging Face \\
+\end{longtable}
+
+\hypertarget{reproduction}{%
+\section{Reproduction}\label{reproduction}}
+
+\begin{verbatim}
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+bash run_all.sh data work
+\end{verbatim}
+
+Sur un processeur à 4 cœurs, l'exécution complète prend environ 3
+heures, dont l'essentiel pour l'extraction des embeddings wav2vec 2.0,
+CLAP et BEATs et pour la validation croisée des modèles. Les embeddings
+fournis dans \texttt{donnees/embeddings/} permettent de relancer les
+étapes 3 à 10 sans retélécharger l'audio.
+
+\end{document}
