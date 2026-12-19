@@ -1,0 +1,7 @@
+embedding,modality,classifier,nested_AUC,nested_AUC_sd,params_choisis
+mfcc,cough-heavy,LogReg,0.663961378099627,0.028278653946945453,{'clf__C': 0.01} | {'clf__C': 0.01} | {'clf__C': 0.001} | {'clf__C': 0.001} | {'clf__C': 0.001}
+mfcc,cough-heavy,SVM,0.6820127276717138,0.03640878356448146,"{'clf__C': 1, 'clf__gamma': 0.0025} | {'clf__C': 1, 'clf__gamma': 0.008333333333333333} | {'clf__C': 1, 'clf__gamma': 0.0025} | {'clf__C': 1, 'clf__gamma': 0.008333333333333333} | {'clf__C': 1, 'clf__gamma': 0.0025}"
+mfcc,cough-heavy,LightGBM,0.6637199912222953,0.033141131493679823,"{'learning_rate': 0.01, 'num_leaves': 15} | {'learning_rate': 0.03, 'num_leaves': 7} | {'learning_rate': 0.01, 'num_leaves': 7} | {'learning_rate': 0.01, 'num_leaves': 7} | {'learning_rate': 0.1, 'num_leaves': 7}"
+mfcc,breathing-deep,LogReg,0.6725845470939104,0.042163138886557906,{'clf__C': 0.001} | {'clf__C': 0.01} | {'clf__C': 0.01} | {'clf__C': 0.01} | {'clf__C': 0.01}
+mfcc,breathing-deep,SVM,0.6871030061629312,0.02505093747148304,"{'clf__C': 0.3, 'clf__gamma': 0.0025} | {'clf__C': 1, 'clf__gamma': 0.0025} | {'clf__C': 1, 'clf__gamma': 0.0025} | {'clf__C': 1, 'clf__gamma': 0.0025} | {'clf__C': 1, 'clf__gamma': 0.0025}"
+mfcc,breathing-deep,LightGBM,0.7012644511820543,0.04372000929463905,"{'learning_rate': 0.01, 'num_leaves': 7} | {'learning_rate': 0.01, 'num_leaves': 7} | {'learning_rate': 0.01, 'num_leaves': 7} | {'learning_rate': 0.1, 'num_leaves': 15} | {'learning_rate': 0.01, 'num_leaves': 15}"

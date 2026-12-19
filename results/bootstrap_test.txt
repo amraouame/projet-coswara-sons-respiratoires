@@ -1,4 +1,0 @@
-clap_cough-heavy_SVM AUC=0.764 IC95=[0.687, 0.841] n=176 pos=62
-wav2vec2_breathing-deep_PCA+SVM AUC=0.767 IC95=[0.676, 0.852] n=154 pos=43
-mfcc_breathing-deep_LightGBM AUC=0.753 IC95=[0.657, 0.838] n=154 pos=43
-beats_cough-heavy_PCA+SVM AUC=0.799 IC95=[0.718, 0.872] n=176 pos=62

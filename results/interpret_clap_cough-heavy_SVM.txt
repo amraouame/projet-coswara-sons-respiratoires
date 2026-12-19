@@ -5,11 +5,11 @@ feature   mean     sd
    d452 0.0016 0.0009
    d323 0.0015 0.0009
    d246 0.0015 0.0016
-   d389 0.0012 0.0014
+   d389 0.0013 0.0015
     d50 0.0012 0.0017
-   d511 0.0010 0.0014
-    d56 0.0010 0.0009
-    d84 0.0010 0.0011
+   d511 0.0011 0.0014
+    d56 0.0010 0.0008
+   d217 0.0010 0.0011
 
 Erreurs sur le test par sous-groupe :
                                             n  taux_erreur  pred_pos
@@ -32,7 +32,7 @@ period=0                                   73        0.315     0.411
 period=1                                  103        0.291     0.495
 
 Contrôle des confusions (CV groupée sur le train) :
-  AUC prédire period: 0.594
+  AUC prédire period: 0.595
   AUC prédire sexe: 0.823
-  AUC COVID dans la période 2020 seule (n=310, pos=73): 0.612
-  AUC COVID dans la période 2021 seule (n=403, pos=175): 0.762
+  AUC COVID dans la période 2020 seule (n=310, pos=73): 0.613
+  AUC COVID dans la période 2021 seule (n=403, pos=175): 0.760
