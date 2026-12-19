@@ -19,3 +19,4 @@ python $S/05_interpret.py --work "$WORK" --coswara "$DATA/coswara" --model clap 
 python $S/05_interpret.py --work "$WORK" --coswara "$DATA/coswara" --model beats --config cough-heavy --clf PCA+SVM
 python $S/07_bootstrap_test.py --work "$WORK" --coswara "$DATA/coswara"
 python $S/06_summary.py --work "$WORK"
+python $S/10_figures.py "$WORK" "$WORK/figures/auc_encodeurs.png"

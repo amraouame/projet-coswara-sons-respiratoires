@@ -1,0 +1,5 @@
+model,cv_AUC,test_AUC,ci_low,ci_high,n,pos
+beats_cough-heavy_PCA+SVM,0.7642,0.7994,0.7204,0.8698,176,62
+clap_cough-heavy_SVM,0.7461,0.7639,0.678,0.8429,176,62
+wav2vec2_breathing-deep_PCA+SVM,0.7244,0.7674,0.6667,0.8511,154,43
+mfcc_breathing-deep_LightGBM,0.6875,0.7528,0.6562,0.8347,154,43

@@ -1,13 +1,13 @@
 Importance par permutation (baisse d'AUC sur le test), top 10 :
 feature   mean     sd
    d159 0.0031 0.0012
-   d703 0.0030 0.0010
-    d47 0.0024 0.0007
+   d703 0.0030 0.0009
    d104 0.0024 0.0015
-   d751 0.0022 0.0009
+    d47 0.0024 0.0008
+   d751 0.0022 0.0008
    d155 0.0021 0.0006
    d293 0.0021 0.0012
-   d283 0.0018 0.0013
+   d283 0.0018 0.0014
    d590 0.0018 0.0005
    d727 0.0017 0.0016
 
@@ -32,7 +32,7 @@ period=0                                   73        0.247     0.315
 period=1                                  103        0.243     0.485
 
 Contrôle des confusions (CV groupée sur le train) :
-  AUC prédire period: 0.632
+  AUC prédire period: 0.633
   AUC prédire sexe: 0.848
-  AUC COVID dans la période 2020 seule (n=310, pos=73): 0.661
-  AUC COVID dans la période 2021 seule (n=403, pos=175): 0.743
+  AUC COVID dans la période 2020 seule (n=310, pos=73): 0.654
+  AUC COVID dans la période 2021 seule (n=403, pos=175): 0.740
