@@ -12,7 +12,7 @@ pre = importlib.import_module("01_preprocess")
 embm = importlib.import_module("02_embeddings")
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--bundle", required=True, help="modèle .joblib produit par 04_supervised.py")
+ap.add_argument("--bundle", default=str(Path(__file__).resolve().parent.parent / "models" / "demo.joblib"), help="modèle .joblib produit par 04_supervised.py")
 ap.add_argument("--port", type=int, default=7860)
 ap.add_argument("--beats_ckpt", default="checkpoints/BEATs_iter3_plus_AS2M.pt")
 a = ap.parse_args()
