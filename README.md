@@ -19,12 +19,12 @@ la validation par participant gonfle l'AUC de 2 à 6 points.
 | rapport LaTeX (sources et PDF) | `rapport/latex/`, `rapport/Rapport_Projet10_Groupe1_LaTeX.pdf` |
 | rapport (Word et PDF) | `rapport/Rapport_Projet10_Groupe1.docx`, `rapport/Rapport_Projet10_Groupe1.pdf` |
 | rapport (Markdown, lisible sur GitHub) | `RAPPORT.md` |
-| présentation orale (30 diapositives, notes de l'orateur) | `presentation/Presentation_Projet10_Groupe1.pdf`, `.pptx` |
+| présentation orale (31 diapositives, notes de l'orateur) | `presentation/Presentation_Projet10_Groupe1.pdf`, `.pptx`, `_editable.pptx` (modifiable) |
 | code source | `scripts/`, `app/`, `third_party/beats/` |
 | reproduction | `run_all.sh`, `requirements.txt` (versions testées), `Dockerfile` |
 | données utilisées | `donnees/` (voir ci-dessous) |
 | résultats et figures | `results/`, `results/figures/` |
-| prototype et déploiement | `app/app.py` (Gradio), `models/demo.joblib`, `Dockerfile` |
+| prototype et déploiement | `app/app.py` (Gradio), `app/streamlit_app.py` (Streamlit), `models/demo.joblib`, `Dockerfile` |
 
 ## Données
 
@@ -77,6 +77,25 @@ python app/app.py --bundle models/demo.joblib          # http://localhost:7860
 # ou
 docker build -t coswara-demo . && docker run -p 7860:7860 coswara-demo
 ```
+
+### Application Streamlit
+
+Cinq onglets : démo (déposer ou enregistrer une toux), participants du test (AUC, ROC, sans réseau),
+données, résultats (graphiques interactifs) et embeddings (ACP ou UMAP).
+
+```powershell
+# Windows (PowerShell), depuis la racine du dépôt
+py -m pip install -r requirements.txt
+py -m streamlit run app/streamlit_app.py           # http://localhost:8501
+```
+
+```bash
+# Linux / macOS
+streamlit run app/streamlit_app.py
+```
+
+Au premier calcul, l'onglet Démo télécharge l'encodeur CLAP depuis Hugging Face (environ 600 Mo).
+Déploiement public gratuit possible sur Streamlit Community Cloud (fichier principal `app/streamlit_app.py`).
 
 `models/demo.joblib` = CLAP + SVM sur la toux forte (AUC CV 0,746, test 0,764), plus léger que BEATs.
 Le modèle BEATs se charge avec `--bundle work/models/beats_cough-heavy_PCA+SVM.joblib`.
