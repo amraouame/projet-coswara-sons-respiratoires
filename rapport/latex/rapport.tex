@@ -634,6 +634,24 @@ score, le seuil et le signal segmenté. Un \texttt{Dockerfile} permet de
 déployer l'application sur n'importe quel serveur, et la même
 arborescence peut être publiée telle quelle comme Space Hugging Face.
 
+Une seconde interface, \texttt{app/streamlit\_app.py}, est écrite avec
+Streamlit, une bibliothèque Python qui transforme un script en
+application web sans HTML ni JavaScript. Elle charge le même fichier
+\texttt{models/demo.joblib} et réutilise les fonctions
+\texttt{01\_preprocess.process} et \texttt{02\_embeddings}, donc la
+chaîne reste identique à celle de l'entraînement. Elle est organisée en
+cinq onglets : la démonstration (dépôt d'un fichier ou enregistrement au
+micro, jauge du score, seuil de Youden, épisodes détectés sur le
+signal), les participants du test (score recalculé à partir des
+embeddings sauvegardés, courbe ROC), les données, les résultats
+(graphiques interactifs Plotly des AUC et des ARI) et l'exploration des
+embeddings (ACP ou UMAP ajustées sur le train). Les objets coûteux,
+l'encodeur et les tableaux, sont mis en cache
+(\texttt{st.cache\_resource}, \texttt{st.cache\_data}). Sous Windows,
+l'application se lance depuis la racine du dépôt avec
+\texttt{py -m streamlit run app/streamlit\_app.py}, puis s'ouvre sur
+\texttt{http://localhost:8501}.
+
 \hypertarget{ruxe9sultats}{%
 \section{Résultats}\label{ruxe9sultats}}
 
@@ -1059,6 +1077,32 @@ segmenté. Le modèle par défaut est CLAP + SVM, plus léger à déployer que
 BEATs (dont le fichier de poids pèse 360 Mo) pour une AUC proche. Le
 modèle BEATs se charge avec l'option \texttt{-\/-bundle}.
 
+\hypertarget{application-streamlit}{%
+\subsection{Application Streamlit}\label{application-streamlit}}
+
+L'application Streamlit a été lancée et parcourue onglet par onglet
+dans un navigateur sans interface (Chromium piloté par Playwright),
+sans erreur. Sur les 176 participants du test, l'onglet \emph{Participants
+du test} recalcule les scores du modèle CLAP + SVM à partir des
+embeddings sauvegardés et retrouve exactement les valeurs du § 5.4 :
+AUC de 0,764, sensibilité de 73~\% et spécificité de 68~\% au seuil de
+Youden (Figure~\ref{fig:streamlit}). Cet onglet fonctionne sans réseau,
+puisqu'il n'a pas besoin de télécharger l'encodeur, ce qui en fait une
+démonstration sûre pour l'oral. L'onglet \emph{Démo} télécharge CLAP
+depuis Hugging Face au premier lancement (environ 600 Mo), puis traite
+un enregistrement en quelques secondes sur processeur.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.49\textwidth]{figures/streamlit_demo.png}\hfill
+\includegraphics[width=0.49\textwidth]{figures/streamlit_test.png}
+\caption{Application Streamlit. À gauche, l'onglet \emph{Démo} :
+score d'un enregistrement de toux sur une jauge, seuil de Youden et
+épisodes détectés. À droite, l'onglet \emph{Participants du test} :
+distribution des scores et courbe ROC sur les 176 participants du
+test.}\label{fig:streamlit}
+\end{figure}
+
 \hypertarget{discussion}{%
 \section{Discussion}\label{discussion}}
 
@@ -1209,8 +1253,8 @@ représentations ; ACP et UMAP (§ 2.2, § 5.1) \\
 interprétabilité & permutation, SHAP, erreurs par sous-groupe,
 confusions (§ 5.6) \\
 données ouvertes & Coswara, CC BY 4.0 (§ 3.1) \\
-déploiement & application Gradio, \texttt{Dockerfile}, Space Hugging
-Face (§ 4.10, § 5.8) \\
+déploiement & applications Gradio et Streamlit, \texttt{Dockerfile},
+Space Hugging Face (§ 4.10, § 5.8, § 5.9) \\
 dépôt Git, code Python & dépôt GitHub de l'équipe ; scikit-learn,
 LightGBM, PyTorch, Hugging Face \\
 \end{longtable}
